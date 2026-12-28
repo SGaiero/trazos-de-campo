@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" fill="none" role="img" aria-label="Ilustración dibujada a mano de un pájaro sobre una rama">
+  <!-- Warm art paper background -->
+  <rect width="600" height="750" fill="#F7F3EC" />
+
+  <!-- Subtle paper grain lines -->
+  <g stroke="#E3DACA" stroke-width="1" opacity="0.55">
+    <path d="M40 120 Q180 116 320 122" />
+    <path d="M260 640 Q410 636 560 642" />
+    <path d="M60 520 Q140 518 220 523" />
+  </g>
+
+  <!-- Twig / branch -->
+  <g stroke="#3A2B22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M88 424 C170 462, 265 498, 360 535 C425 560, 480 584, 520 604" stroke-width="5.5" />
+    <path d="M96 426 C175 458, 268 492, 360 529 C420 552, 474 574, 514 594" stroke="#6B5546" stroke-width="2" opacity="0.7" />
+    <!-- Secondary small twigs -->
+    <path d="M180 460 C158 430, 138 408, 118 386" stroke-width="2.4" />
+    <path d="M164 438 C176 418, 184 402, 190 390" stroke-width="1.6" />
+    <path d="M214 475 C192 486, 174 494, 156 502" stroke-width="1.8" />
+    <path d="M412 558 C428 542, 444 530, 464 520" stroke-width="1.8" />
+  </g>
+
+  <!-- Bird shadow on twig & soft hatch -->
+  <g stroke="#4B3A30" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Legs & claws gripping the twig -->
+    <path d="M286 438 L272 486 C266 490, 260 494, 255 498" stroke-width="3.2" />
+    <path d="M272 486 C272 494, 276 500, 282 503" stroke-width="2.2" />
+    <path d="M272 486 C264 482, 256 484, 250 489" stroke-width="2" />
+
+    <path d="M324 446 L312 504 C306 508, 298 512, 292 517" stroke-width="3.2" />
+    <path d="M312 504 C314 512, 318 518, 326 520" stroke-width="2.2" />
+    <path d="M312 504 C303 502, 296 505, 291 510" stroke-width="2" />
+  </g>
+
+  <!-- Bird body silhouette (soft paper fill inside ink outline) -->
+  <path
+    d="M218 286 C206 276, 198 258, 212 242 C226 226, 256 216, 282 224 C308 232, 326 254, 344 274 C382 296, 412 330, 424 374 C446 398, 480 434, 514 470 L492 482 L470 462 L462 470 L414 424 C378 446, 336 456, 292 452 C242 446, 204 416, 194 374 C186 340, 198 308, 218 286 Z"
+    fill="#FBF8F3"
+  />
+
+  <!-- Hand-drawn graphite/ink linework of the bird -->
+  <g stroke="#2F231C" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Beak -->
+    <path d="M212 254 L174 266 L210 274" stroke-width="3.2" fill="#3A2B22" />
+    <path d="M174 266 L208 265" stroke="#F7F3EC" stroke-width="1" opacity="0.6" />
+
+    <!-- Crown, nape & back -->
+    <path d="M212 248 C224 226, 254 214, 284 222 C310 230, 328 254, 348 274 C378 294, 404 322, 418 358" stroke-width="3.4" />
+    <!-- Loose crown sketch strokes -->
+    <path d="M226 232 C242 222, 260 220, 276 226" stroke-width="1.5" opacity="0.8" />
+    <path d="M236 226 C252 218, 270 218, 288 228" stroke-width="1.3" opacity="0.65" />
+    <path d="M250 238 C264 234, 280 236, 292 244" stroke-width="1.4" opacity="0.7" />
+
+    <!-- Cheek, throat & chest -->
+    <path d="M210 274 C214 290, 206 308, 198 326 C188 352, 192 384, 210 408 C230 434, 262 450, 300 452 C338 454, 376 442, 408 418" stroke-width="3.2" />
+
+    <!-- Belly feather hatching -->
+    <g stroke="#5C493D" stroke-width="1.2" opacity="0.65">
+      <path d="M222 336 C218 352, 222 368, 232 384" />
+      <path d="M234 344 C232 360, 236 378, 248 394" />
+      <path d="M248 354 C248 372, 254 390, 266 406" />
+      <path d="M264 368 C266 386, 274 402, 286 416" />
+      <path d="M282 382 C286 398, 296 412, 310 424" />
+      <path d="M212 364 C214 382, 224 402, 240 418" />
+      <path d="M226 396 C236 412, 250 424, 268 432" />
+      <path d="M254 416 C268 428, 286 436, 306 438" />
+    </g>
+
+    <!-- Eye & brow stripe -->
+    <circle cx="242" cy="258" r="7.5" fill="#231914" stroke="none" />
+    <circle cx="239.5" cy="255.5" r="2.2" fill="#FBF8F3" stroke="none" />
+    <path d="M220 248 C234 242, 252 244, 268 252" stroke-width="2" />
+    <path d="M250 264 C264 268, 280 270, 296 266" stroke-width="1.6" opacity="0.8" />
+
+    <!-- Folded wing & layered feathers -->
+    <path d="M276 300 C310 294, 348 308, 384 334 C408 352, 424 374, 434 398 C402 406, 366 404, 330 390 C296 376, 274 348, 268 320 Z" fill="#EFE7DA" stroke-width="2.8" />
+    <!-- Wing feather divisions -->
+    <path d="M284 322 C314 320, 346 330, 378 350" stroke-width="1.8" />
+    <path d="M294 342 C326 342, 360 352, 396 372" stroke-width="1.8" />
+    <path d="M312 362 C344 364, 378 374, 412 390" stroke-width="1.8" />
+    <!-- Fine cross-hatching on wing -->
+    <g stroke="#3A2B22" stroke-width="1.2" opacity="0.72">
+      <path d="M292 308 L302 322" />
+      <path d="M306 306 L318 324" />
+      <path d="M322 308 L334 328" />
+      <path d="M338 314 L352 334" />
+      <path d="M356 322 L370 344" />
+      <path d="M372 334 L388 358" />
+      <path d="M308 334 L322 352" />
+      <path d="M326 336 L342 356" />
+      <path d="M346 344 L364 366" />
+      <path d="M366 354 L386 376" />
+      <path d="M384 366 L406 386" />
+    </g>
+
+    <!-- Tail feathers -->
+    <path d="M412 398 L514 470 L498 480 L402 414" fill="#EFE7DA" stroke-width="2.6" />
+    <path d="M402 414 L488 484 L472 490 L388 424" fill="#F7F3EC" stroke-width="2.4" />
+    <path d="M428 416 L500 472" stroke-width="1.4" opacity="0.75" />
+    <path d="M414 422 L480 480" stroke-width="1.2" opacity="0.7" />
+  </g>
+</svg>
