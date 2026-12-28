@@ -2,9 +2,9 @@
 
 import {
   CircleAlert,
-  Palette,
   Layers,
   Package,
+  Palette,
   Sparkles,
   Tag,
 } from "lucide-react";
@@ -46,7 +46,7 @@ export function ProductForm({
   const [cost, setCost] = useState(
     product ? centsToPesos(product.costCents) : "0",
   );
-  const [stock, setStock] = useState(String(product?.stock ?? 0));
+  const [stock, setStock] = useState(String(product?.stock ?? 1));
   const [selected, setSelected] = useState<Record<string, number>>(() => {
     const available = new Set(cookieOptions.map((option) => option.id));
     return Object.fromEntries(
@@ -100,6 +100,7 @@ export function ProductForm({
   return (
     <form action={formAction}>
       <input type="hidden" name="kind" value={kind} />
+      <input type="hidden" name="allergens" value="" />
       {product ? <input type="hidden" name="id" value={product.id} /> : null}
       <input
         type="hidden"
@@ -129,21 +130,21 @@ export function ProductForm({
                   Identidad
                 </h2>
                 <p className="text-xs text-muted">
-                  Nombre, tipo y textos que ve el cliente en la tienda.
+                  Nombre, tipo y descripción que ve el cliente en la tienda.
                 </p>
               </div>
             </div>
 
             <div className="mt-5 space-y-5">
               <div>
-                <Label>Tipo de producto</Label>
+                <Label>Tipo de publicación</Label>
                 <div className="grid gap-2 sm:grid-cols-2">
                   <KindButton
                     active={kind === "cookie"}
                     onClick={() => setKind("cookie")}
                     disabled={Boolean(product)}
                     icon={<Palette className="size-4" aria-hidden />}
-                    title="Cookie individual"
+                    title="Obra o lámina individual"
                     description="Stock propio y auditable."
                   />
                   <KindButton
@@ -151,26 +152,26 @@ export function ProductForm({
                     onClick={() => setKind("combo")}
                     disabled={Boolean(product)}
                     icon={<Layers className="size-4" aria-hidden />}
-                    title="Combo"
-                    description="Armado con cookies del catálogo."
+                    title="Set combinado"
+                    description="Armado con obras del catálogo."
                   />
                 </div>
                 {product ? (
                   <p className="mt-2 text-xs text-tertiary-500">
-                    El tipo no se puede cambiar después de crear el producto.
-                    Creá uno nuevo si necesitás otra estructura.
+                    El tipo no se puede cambiar después de crear la obra. Creá
+                    una nueva si necesitás otra estructura.
                   </p>
                 ) : null}
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <Label htmlFor="name">Nombre</Label>
+                  <Label htmlFor="name">Título de la obra</Label>
                   <Input
                     id="name"
                     name="name"
                     defaultValue={product?.name ?? ""}
-                    placeholder="Cookie clásica de chocolate"
+                    placeholder="Ej: Martín pescador"
                     maxLength={120}
                     required
                   />
@@ -183,7 +184,7 @@ export function ProductForm({
                     id="slug"
                     name="slug"
                     defaultValue={product?.slug ?? ""}
-                    placeholder="cookie-clasica"
+                    placeholder="martin-pescador-a4"
                     maxLength={80}
                   />
                 </div>
@@ -195,11 +196,81 @@ export function ProductForm({
                   id="description"
                   name="description"
                   defaultValue={product?.description ?? ""}
-                  placeholder="Notas de sabor, textura y por qué vale la pena…"
+                  placeholder="Detalles de la ilustración, papel, inspiración o historia…"
                   maxLength={1200}
                 />
               </div>
             </div>
+          </section>
+
+          <section className="card p-5 sm:p-6">
+            <div className="flex items-center gap-2">
+              <span className="flex size-9 items-center justify-center rounded-full bg-secondary-200 text-primary-800">
+                <Palette className="size-4" aria-hidden />
+              </span>
+              <div>
+                <h2 className="font-display text-xl text-primary-900">
+                  Ficha técnica de la obra
+                </h2>
+                <p className="text-xs text-muted">
+                  Estos datos aparecen en la tarjeta del catálogo público.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div>
+                <Label htmlFor="artworkType">Formato</Label>
+                <select
+                  id="artworkType"
+                  name="artworkType"
+                  defaultValue={product?.artworkType ?? "print"}
+                  className="field-input"
+                >
+                  <option value="print">Lámina (print)</option>
+                  <option value="original">Original (pieza única)</option>
+                </select>
+              </div>
+
+              <div>
+                <Label htmlFor="dimensions">Medidas</Label>
+                <Input
+                  id="dimensions"
+                  name="dimensions"
+                  defaultValue={product?.dimensions ?? ""}
+                  placeholder="Ej: 21 × 29,7 cm (A4)"
+                  maxLength={120}
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <Label htmlFor="technique">Técnica y soporte</Label>
+                <Input
+                  id="technique"
+                  name="technique"
+                  defaultValue={product?.technique ?? ""}
+                  placeholder="Ej: Lápices de colores sobre papel mate 250g"
+                  maxLength={160}
+                />
+              </div>
+            </div>
+
+            <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-2xl border border-border bg-secondary-50/70 p-3.5">
+              <input
+                type="checkbox"
+                name="framed"
+                defaultChecked={Boolean(product?.framed)}
+                className="mt-0.5 size-4 rounded border-border accent-accent-500"
+              />
+              <span>
+                <span className="block text-sm font-medium text-primary-900">
+                  Incluye marco
+                </span>
+                <span className="block text-xs text-muted">
+                  Muestra la etiqueta &ldquo;Enmarcado&rdquo; en el catálogo.
+                </span>
+              </span>
+            </label>
           </section>
 
           <section className="card p-5 sm:p-6">
@@ -269,19 +340,19 @@ export function ProductForm({
                     required
                   />
                   <p className="mt-1.5 text-xs text-muted">
-                    Cada cambio queda registrado como movimiento de stock.
+                    Usá 1 si es una obra original única.
                   </p>
                 </div>
               ) : (
                 <div>
-                  <Label>Stock del combo</Label>
+                  <Label>Stock del set</Label>
                   <div className="rounded-xl border border-border bg-secondary-50 px-3.5 py-2.5 text-sm text-primary-800">
                     {product
-                      ? `Derivado: ${product.availableStock} combos disponibles`
-                      : "Se calcula con el stock de sus cookies"}
+                      ? `Derivado: ${product.availableStock} sets disponibles`
+                      : "Se calcula con el stock de sus obras"}
                   </div>
                   <p className="mt-1.5 text-xs text-muted">
-                    No se edita a mano: depende de las cookies que lo componen.
+                    No se edita a mano: depende de las obras que lo componen.
                   </p>
                 </div>
               )}
@@ -307,11 +378,11 @@ export function ProductForm({
               />
               <span>
                 <span className="block text-sm font-medium text-primary-900">
-                  Producto activo
+                  Obra activa
                 </span>
                 <span className="block text-xs text-muted">
-                  Si lo desactivás, desaparece del catálogo público pero conserva
-                  su historial.
+                  Si la desactivás, desaparece del catálogo público pero
+                  conserva su historial.
                 </span>
               </span>
             </label>
@@ -324,30 +395,19 @@ export function ProductForm({
               </span>
               <div>
                 <h2 className="font-display text-xl text-primary-900">
-                  Presentación
+                  Imágenes
                 </h2>
                 <p className="text-xs text-muted">
-                  Imágenes y alérgenos visibles en la ficha del producto.
+                  Subí fotos claras de la obra (podés agregar varias para el carrusel).
                 </p>
               </div>
             </div>
 
-            <div className="mt-5 space-y-4">
+            <div className="mt-5">
               <ProductImageInput
                 defaultImages={product?.images ?? []}
                 defaultImageAlt={product?.images[0]?.alt ?? null}
               />
-              <div>
-                <Label htmlFor="allergens" hint="separados por coma">
-                  Alérgenos
-                </Label>
-                <Input
-                  id="allergens"
-                  name="allergens"
-                  defaultValue={product?.allergens.join(", ") ?? ""}
-                  placeholder="gluten, leche, huevo, nueces"
-                />
-              </div>
             </div>
           </section>
 
@@ -360,23 +420,23 @@ export function ProductForm({
                   </span>
                   <div>
                     <h2 className="font-display text-xl text-primary-900">
-                      Composición del combo
+                      Composición del set
                     </h2>
                     <p className="text-xs text-muted">
-                      Cada venta descuenta el stock de estas cookies.
+                      Cada venta descuenta el stock de estas obras.
                     </p>
                   </div>
                 </div>
                 <Badge tone={components.length > 0 ? "success" : "warning"}>
                   {components.length}{" "}
-                  {components.length === 1 ? "cookie" : "cookies"}
+                  {components.length === 1 ? "obra" : "obras"}
                 </Badge>
               </div>
 
               {cookieOptions.length === 0 ? (
                 <p className="mt-5 rounded-2xl border border-dashed border-border bg-secondary-50 p-6 text-center text-sm text-muted">
-                  Todavía no hay cookies activas. Creá o reactivá una cookie
-                  individual para poder armar combos.
+                  Todavía no hay obras activas. Creá o reactivá una obra
+                  individual para poder armar sets.
                 </p>
               ) : (
                 <div className="mt-4 space-y-2">
@@ -453,11 +513,9 @@ export function ProductForm({
               )}
 
               <p className="mt-4 rounded-xl bg-secondary-100 px-3 py-2.5 text-xs text-primary-800">
-                Las cookies archivadas no se pueden agregar a un combo nuevo,
-                pero se conservan si ya formaban parte de este. Mientras haya
-                una archivada, el combo no se puede vender. Si no hay stock
-                suficiente, el checkout rechaza el combo y avisa al cliente sin
-                descontar nada.
+                Las obras archivadas no se pueden agregar a un set nuevo, pero
+                se conservan si ya formaban parte de este. Mientras haya una
+                archivada, el set no se puede vender.
               </p>
             </section>
           ) : null}
@@ -469,7 +527,7 @@ export function ProductForm({
               Resumen
             </p>
             <h2 className="mt-1 font-display text-2xl text-primary-900">
-              {product ? "Editar producto" : "Nuevo producto"}
+              {product ? "Editar obra" : "Nueva obra"}
             </h2>
           </div>
 
@@ -553,7 +611,7 @@ export function ProductForm({
 
           <div className="space-y-2 border-t border-border pt-4">
             <SubmitButton className="w-full">
-              {product ? "Guardar cambios" : "Crear producto"}
+              {product ? "Guardar cambios" : "Crear obra"}
             </SubmitButton>
             <Link
               href="/admin/products"

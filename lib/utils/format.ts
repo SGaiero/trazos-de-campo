@@ -206,12 +206,12 @@ export const ORDER_STATUS_META: Record<
   pending: {
     label: "Pendiente",
     tone: "warning",
-    description: "Reserva recibida, falta confirmar producción.",
+    description: "Reserva recibida, falta confirmar.",
   },
   preparing: {
     label: "En preparación",
     tone: "info",
-    description: "El pedido está en el horno.",
+    description: "Preparando la obra y el embalaje.",
   },
   ready: {
     label: "Listo para entregar",
@@ -254,8 +254,8 @@ export function nextOrderStatus(status: OrderStatus): OrderStatus | null {
 
 
 export const PRODUCT_KIND_LABELS: Record<ProductKind, string> = {
-  cookie: "Cookie",
-  combo: "Combo",
+  cookie: "Obra",
+  combo: "Set",
 };
 
 export function slugify(value: string) {

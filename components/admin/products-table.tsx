@@ -108,11 +108,11 @@ export function ProductsTable({
           <h2 className="font-display text-xl text-primary-900">Catálogo</h2>
           <p className="mt-0.5 text-xs text-muted">
             {products.length}{" "}
-            {pluralize(products.length, "producto", "productos")} · ordenados por
+            {pluralize(products.length, "obra", "obras")} · ordenadas por
             creación
           </p>
         </div>
-        <Badge tone="neutral">El stock de combos es calculado</Badge>
+        <Badge tone="neutral">El stock de sets es calculado</Badge>
       </header>
 
       <ul className="divide-y divide-border/70 xl:hidden">

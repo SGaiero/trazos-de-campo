@@ -16,7 +16,6 @@ import {
   PRODUCT_IMAGE_MAX_COUNT,
   PRODUCT_IMAGE_MIME_TYPES,
   PRODUCT_IMAGE_MIN,
-  PRODUCT_IMAGE_TARGET,
 } from "@/lib/storage/product-images";
 
 type ImageItem =
@@ -34,7 +33,8 @@ function makeLocalId() {
 }
 
 /**
- * Recorta la imagen al centro en relación 4:3 (1200x900) y la exporta a JPEG.
+ * Conserva la proporción original completa de la obra (sin recortarla).
+ * Solo reduce el tamaño si supera los 1600 px en su lado más largo.
  */
 async function normalizeProductImage(
   file: File,
@@ -49,25 +49,14 @@ async function normalizeProductImage(
     warning = `Alguna foto es menor a ${PRODUCT_IMAGE_MIN.width}×${PRODUCT_IMAGE_MIN.height} px y podría verse menos nítida.`;
   }
 
-  const targetRatio = PRODUCT_IMAGE_TARGET.width / PRODUCT_IMAGE_TARGET.height;
-  const sourceRatio = bitmap.width / bitmap.height;
-
-  let sx = 0;
-  let sy = 0;
-  let sWidth = bitmap.width;
-  let sHeight = bitmap.height;
-
-  if (sourceRatio > targetRatio) {
-    sWidth = Math.round(bitmap.height * targetRatio);
-    sx = Math.round((bitmap.width - sWidth) / 2);
-  } else if (sourceRatio < targetRatio) {
-    sHeight = Math.round(bitmap.width / targetRatio);
-    sy = Math.round((bitmap.height - sHeight) / 2);
-  }
+  const maxSide = 1600;
+  const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+  const outWidth = Math.max(1, Math.round(bitmap.width * scale));
+  const outHeight = Math.max(1, Math.round(bitmap.height * scale));
 
   const canvas = document.createElement("canvas");
-  canvas.width = PRODUCT_IMAGE_TARGET.width;
-  canvas.height = PRODUCT_IMAGE_TARGET.height;
+  canvas.width = outWidth;
+  canvas.height = outHeight;
 
   const ctx = canvas.getContext("2d");
   if (!ctx) {
@@ -76,32 +65,22 @@ async function normalizeProductImage(
   }
 
   ctx.fillStyle = "#FFFFFF";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, outWidth, outHeight);
 
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(
-    bitmap,
-    sx,
-    sy,
-    sWidth,
-    sHeight,
-    0,
-    0,
-    PRODUCT_IMAGE_TARGET.width,
-    PRODUCT_IMAGE_TARGET.height,
-  );
+  ctx.drawImage(bitmap, 0, 0, outWidth, outHeight);
   bitmap.close();
 
   const blob = await new Promise<Blob | null>((resolve) =>
-    canvas.toBlob(resolve, "image/jpeg", 0.88),
+    canvas.toBlob(resolve, "image/jpeg", 0.92),
   );
 
   if (!blob) {
     throw new Error("Error al comprimir la imagen.");
   }
 
-  const baseName = file.name.replace(/\.[^.]+$/, "") || "producto";
+  const baseName = file.name.replace(/\.[^.]+$/, "") || "obra";
   const normalizedFile = new File([blob], `${baseName}-${makeLocalId()}.jpg`, {
     type: "image/jpeg",
     lastModified: Date.now(),
@@ -303,8 +282,7 @@ export function ProductImageInput({
             Tocá para subir fotos del producto
           </span>
           <span className="text-xs text-tertiary-500">
-            JPG, PNG o WebP hasta 6 MB · Se recortan automáticamente a 4:3 (
-            {PRODUCT_IMAGE_TARGET.width}×{PRODUCT_IMAGE_TARGET.height} px)
+            JPG, PNG o WebP hasta 6 MB · Conserva la proporción original completa (sin recorte)
           </span>
         </button>
       ) : (
@@ -396,7 +374,7 @@ export function ProductImageInput({
           maxLength={140}
           value={imageAlt}
           onChange={(e) => setImageAlt(e.target.value)}
-          placeholder="Ej: Cookies recién horneadas con chips de chocolate"
+          placeholder="Ej: Ilustración original en lápices de colores sobre papel mate"
           className="field-input"
         />
       </div>

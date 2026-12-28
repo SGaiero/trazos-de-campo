@@ -66,6 +66,10 @@ export type AdminProduct = {
   availableFrom: string;
   isActive: boolean;
   allergens: string[];
+  artworkType?: ArtworkType | null;
+  technique?: string;
+  dimensions?: string;
+  framed?: boolean;
   images: CatalogImage[];
   components: CatalogComponent[];
   deleteBlockers: DeleteBlocker[];

@@ -1,137 +1,211 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, PenTool, Plus } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Palette,
+  X,
+} from "lucide-react";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/store/cart-provider";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { formatCents, formatDayKey } from "@/lib/utils/format";
-import type { CatalogItem, CatalogImage as ProductImage } from "@/lib/types/domain";
+import type {
+  CatalogItem,
+  CatalogImage as ProductImage,
+} from "@/lib/types/domain";
 
 export function ProductCard({ item }: { item: CatalogItem }) {
   const { addItem } = useCart();
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
   const coverImage = item.images[0];
   const isOutOfStock = item.availableStock <= 0;
   const isReleased = item.released;
   const canAdd = isReleased && !isOutOfStock;
-  const kindLabel =
+  const hasImages = item.images.length > 0;
+
+  const kickerLabel =
     item.kind === "combo"
-      ? "Set"
+      ? "SET"
       : item.artworkType === "original"
-        ? "Original"
+        ? "ORIGINAL"
         : item.artworkType === "print"
-          ? "Lámina"
-          : "Obra";
+          ? "LÁMINA"
+          : "OBRA";
+
+  const specsLine = [
+    item.dimensions,
+    item.technique,
+    item.framed ? "Enmarcado" : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  function handleOpenLightbox(index?: number) {
+    if (!hasImages) return;
+    if (typeof index === "number") setActiveIndex(index);
+    setLightboxOpen(true);
+  }
+
+  function handleAddToCart() {
+    if (!canAdd) return;
+    addItem({
+      id: item.id,
+      slug: item.slug,
+      name: item.name,
+      kind: item.kind,
+      priceCents: item.priceCents,
+      imageUrl: coverImage?.url ?? null,
+      availableStock: item.availableStock,
+    });
+  }
 
   return (
-    <article className="group card flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
-      <div className="relative aspect-[4/3] overflow-hidden bg-secondary-200">
-        <ProductCardCarousel images={item.images} name={item.name} />
+    <>
+      <article
+        onClick={() => handleOpenLightbox(activeIndex)}
+        role={hasImages ? "button" : undefined}
+        tabIndex={hasImages ? 0 : undefined}
+        onKeyDown={(e) => {
+          if (!hasImages) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleOpenLightbox(activeIndex);
+          }
+        }}
+        aria-label={hasImages ? `Ver imagen completa de ${item.name}` : undefined}
+        className={[
+          "group flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft",
+          hasImages ? "cursor-pointer" : "",
+        ].join(" ")}
+      >
+        {/* Portada vertical (4:5) a sangre: encaja mejor con láminas A4/A3 sin recortar la parte superior/inferior */}
+        <div className="relative aspect-[4/5] w-full overflow-hidden bg-secondary-100">
+          <ProductCardCarousel
+            images={item.images}
+            name={item.name}
+            activeIndex={activeIndex}
+            onIndexChange={setActiveIndex}
+          />
 
-        <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap gap-1.5">
-          <Badge tone={item.kind === "combo" || item.artworkType === "original" ? "accent" : "neutral"}>
-            {kindLabel}
-          </Badge>
-          {item.framed ? <Badge tone="neutral">Enmarcado</Badge> : null}
           {!isReleased ? (
-            <Badge tone="warning">Próximamente</Badge>
+            <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-full bg-background/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-warning-700 backdrop-blur-xs">
+              Próximamente
+            </span>
           ) : isOutOfStock ? (
-            <Badge tone="danger">Agotado</Badge>
-          ) : item.artworkType === "original" && item.availableStock === 1 ? (
-            <Badge tone="warning">Pieza única</Badge>
-          ) : item.availableStock <= 5 ? (
-            <Badge tone="warning">Últimas {item.availableStock}</Badge>
+            <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-full bg-background/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-danger-700 backdrop-blur-xs">
+              Agotado
+            </span>
+          ) : null}
+
+          {hasImages ? (
+            <span
+              aria-hidden
+              className="pointer-events-none absolute bottom-3 right-3 z-10 flex size-7 items-center justify-center rounded-full bg-white/85 text-neutral-800 opacity-0 shadow-xs backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100"
+            >
+              <Maximize2 className="size-3.5" />
+            </span>
           ) : null}
         </div>
-      </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="min-w-0 font-display text-xl leading-tight text-primary-900">
+        <div className="flex flex-1 flex-col p-5">
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-tertiary-500">
+            {kickerLabel}
+          </p>
+
+          <h3 className="mt-1 font-display text-xl leading-snug text-primary-900">
             {item.name}
           </h3>
-          <p className="shrink-0 text-lg font-semibold text-primary-900">
-            {formatCents(item.priceCents)}
-          </p>
+
+          {specsLine ? (
+            <p className="mt-1 text-xs text-tertiary-500">{specsLine}</p>
+          ) : item.description ? (
+            <p className="mt-1 line-clamp-2 text-xs text-tertiary-500">
+              {item.description}
+            </p>
+          ) : null}
+
+          {!isReleased ? (
+            <p className="mt-2 text-xs text-warning-700">
+              Disponible desde el {formatDayKey(item.availableFrom)}.
+            </p>
+          ) : null}
+
+          <div className="mt-auto pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4">
+              <div className="flex items-baseline gap-1">
+                <span className="font-display text-lg text-primary-900">
+                  {formatCents(item.priceCents)}
+                </span>
+                <span className="text-[10px] font-medium uppercase tracking-wider text-tertiary-400">
+                  ARS
+                </span>
+              </div>
+
+              <button
+                type="button"
+                disabled={!canAdd}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleAddToCart();
+                }}
+                className="inline-flex h-8 shrink-0 items-center justify-center rounded-full bg-primary-900 px-4 text-xs font-medium text-secondary-50 transition-colors hover:bg-primary-800 disabled:cursor-not-allowed disabled:bg-secondary-300 disabled:text-tertiary-500"
+              >
+                {!isReleased
+                  ? "Próximamente"
+                  : isOutOfStock
+                    ? "Sin stock"
+                    : "Agregar al carrito"}
+              </button>
+            </div>
+          </div>
         </div>
+      </article>
 
-        {(item.technique || item.dimensions) ? (
-          <p className="mt-1.5 text-xs font-medium text-tertiary-600">
-            {[item.technique, item.dimensions].filter(Boolean).join(" · ")}
-          </p>
-        ) : null}
-
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
-          {item.description}
-        </p>
-
-        {item.kind === "combo" && item.components.length > 0 ? (
-          <ul className="mt-3 space-y-1 text-xs text-tertiary-600">
-            {item.components.map((component) => (
-              <li key={component.id} className="flex items-center gap-1.5">
-                <span
-                  className="size-1 rounded-full bg-accent-500"
-                  aria-hidden
-                />
-                {component.quantity}× {component.name}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        {!isReleased ? (
-          <p className="mt-3 rounded-xl bg-warning-50 px-3 py-2 text-xs text-warning-700">
-            Disponible a partir del {formatDayKey(item.availableFrom)}.
-          </p>
-        ) : null}
-
-        <div className="mt-auto pt-5">
-          <Button
-            className="w-full"
-            disabled={!canAdd}
-            onClick={() =>
-              addItem({
-                id: item.id,
-                slug: item.slug,
-                name: item.name,
-                kind: item.kind,
-                priceCents: item.priceCents,
-                imageUrl: coverImage?.url ?? null,
-                availableStock: item.availableStock,
-              })
-            }
-          >
-            <Plus className="size-4" aria-hidden />
-            {!isReleased
-              ? "Aún no disponible"
-              : isOutOfStock
-                ? "Sin stock"
-                : "Agregar al carrito"}
-          </Button>
-        </div>
-      </div>
-    </article>
+      {lightboxOpen && hasImages ? (
+        <ArtworkLightbox
+          images={item.images}
+          initialIndex={activeIndex}
+          kickerLabel={kickerLabel}
+          name={item.name}
+          specsLine={specsLine}
+          description={item.description}
+          priceCents={item.priceCents}
+          canAdd={canAdd}
+          isReleased={isReleased}
+          isOutOfStock={isOutOfStock}
+          onClose={() => setLightboxOpen(false)}
+          onAddToCart={handleAddToCart}
+        />
+      ) : null}
+    </>
   );
 }
 
 function ProductCardCarousel({
   images,
   name,
+  activeIndex,
+  onIndexChange,
 }: {
   images: ProductImage[];
   name: string;
+  activeIndex: number;
+  onIndexChange: (index: number) => void;
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
   const total = images.length;
 
   function handleScroll() {
     const el = scrollRef.current;
     if (!el || el.clientWidth === 0) return;
     const index = Math.round(el.scrollLeft / el.clientWidth);
-    if (index !== activeIndex) {
-      setActiveIndex(Math.min(total - 1, Math.max(0, index)));
+    const clamped = Math.min(total - 1, Math.max(0, index));
+    if (clamped !== activeIndex) {
+      onIndexChange(clamped);
     }
   }
 
@@ -140,13 +214,15 @@ function ProductCardCarousel({
     if (!el) return;
     const clamped = Math.min(total - 1, Math.max(0, index));
     el.scrollTo({ left: clamped * el.clientWidth, behavior: "smooth" });
-    setActiveIndex(clamped);
+    onIndexChange(clamped);
   }
 
   if (total === 0) {
     return (
-      <div className="flex h-full items-center justify-center bg-gradient-to-br from-secondary-200 to-secondary-400 text-primary-600">
-        <PenTool className="size-14" aria-hidden />
+      <div className="flex h-full items-center justify-center bg-secondary-100">
+        <div className="flex aspect-[3/4] w-24 items-center justify-center rounded-md border border-border/80 bg-surface text-tertiary-400 shadow-xs">
+          <Palette className="size-6 stroke-[1.5]" aria-hidden />
+        </div>
       </div>
     );
   }
@@ -158,7 +234,7 @@ function ProductCardCarousel({
         alt={images[0].alt || name}
         fill
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
       />
     );
   }
@@ -186,12 +262,10 @@ function ProductCardCarousel({
         ))}
       </div>
 
-      {/* Contador estilo Instagram arriba a la derecha */}
-      <span className="pointer-events-none absolute right-3 top-3 z-10 rounded-full bg-black/60 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-xs">
+      <span className="pointer-events-none absolute right-3 top-3 z-10 rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-xs">
         {activeIndex + 1}/{total}
       </span>
 
-      {/* Flecha izquierda */}
       {activeIndex > 0 ? (
         <button
           type="button"
@@ -201,13 +275,12 @@ function ProductCardCarousel({
             scrollToIndex(activeIndex - 1);
           }}
           aria-label="Foto anterior"
-          className="absolute left-2.5 top-1/2 z-10 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-primary-900 shadow-md backdrop-blur-xs transition-opacity hover:bg-white sm:opacity-0 sm:group-hover/carousel:opacity-100"
+          className="absolute left-2.5 top-1/2 z-10 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-neutral-900 shadow-md backdrop-blur-xs transition-opacity hover:bg-white sm:opacity-0 sm:group-hover/carousel:opacity-100"
         >
           <ChevronLeft className="size-4" aria-hidden />
         </button>
       ) : null}
 
-      {/* Flecha derecha */}
       {activeIndex < total - 1 ? (
         <button
           type="button"
@@ -217,13 +290,12 @@ function ProductCardCarousel({
             scrollToIndex(activeIndex + 1);
           }}
           aria-label="Foto siguiente"
-          className="absolute right-2.5 top-1/2 z-10 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-primary-900 shadow-md backdrop-blur-xs transition-opacity hover:bg-white sm:opacity-0 sm:group-hover/carousel:opacity-100"
+          className="absolute right-2.5 top-1/2 z-10 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-neutral-900 shadow-md backdrop-blur-xs transition-opacity hover:bg-white sm:opacity-0 sm:group-hover/carousel:opacity-100"
         >
           <ChevronRight className="size-4" aria-hidden />
         </button>
       ) : null}
 
-      {/* Indicadores (puntitos) inferiores estilo Instagram */}
       <div className="pointer-events-none absolute inset-x-0 bottom-2.5 z-10 flex items-center justify-center gap-1.5">
         {images.map((_, idx) => (
           <span
@@ -234,6 +306,168 @@ function ProductCardCarousel({
             ].join(" ")}
           />
         ))}
+      </div>
+    </div>
+  );
+}
+
+function ArtworkLightbox({
+  images,
+  initialIndex,
+  kickerLabel,
+  name,
+  specsLine,
+  description,
+  priceCents,
+  canAdd,
+  isReleased,
+  isOutOfStock,
+  onClose,
+  onAddToCart,
+}: {
+  images: ProductImage[];
+  initialIndex: number;
+  kickerLabel: string;
+  name: string;
+  specsLine: string;
+  description: string;
+  priceCents: number;
+  canAdd: boolean;
+  isReleased: boolean;
+  isOutOfStock: boolean;
+  onClose: () => void;
+  onAddToCart: () => void;
+}) {
+  const [index, setIndex] = useState(initialIndex);
+  const total = images.length;
+  const current = images[index] ?? images[0];
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+      if (total > 1 && e.key === "ArrowLeft") {
+        setIndex((prev) => (prev - 1 + total) % total);
+      }
+      if (total > 1 && e.key === "ArrowRight") {
+        setIndex((prev) => (prev + 1) % total);
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [onClose, total]);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={name}
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 backdrop-blur-sm sm:p-6"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-2xl lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]"
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Cerrar vista previa"
+          className="absolute right-3 top-3 z-20 flex size-9 items-center justify-center rounded-full border border-neutral-200 bg-white/95 text-neutral-800 shadow-xs transition-colors hover:bg-neutral-100"
+        >
+          <X className="size-4" aria-hidden />
+        </button>
+
+        {/* Imagen completa en proporción natural, sin recorte */}
+        <div className="relative flex items-center justify-center bg-neutral-100 p-4 sm:p-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={current.url}
+            alt={current.alt || name}
+            className="max-h-[55vh] w-auto max-w-full rounded-lg object-contain lg:max-h-[80vh]"
+          />
+
+          {total > 1 ? (
+            <>
+              <button
+                type="button"
+                onClick={() => setIndex((prev) => (prev - 1 + total) % total)}
+                aria-label="Imagen anterior"
+                className="absolute left-3 top-1/2 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-200 bg-white/95 text-neutral-900 shadow-xs transition-colors hover:bg-white"
+              >
+                <ChevronLeft className="size-4" aria-hidden />
+              </button>
+              <button
+                type="button"
+                onClick={() => setIndex((prev) => (prev + 1) % total)}
+                aria-label="Imagen siguiente"
+                className="absolute right-3 top-1/2 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-200 bg-white/95 text-neutral-900 shadow-xs transition-colors hover:bg-white"
+              >
+                <ChevronRight className="size-4" aria-hidden />
+              </button>
+              <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/65 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-xs">
+                {index + 1} / {total}
+              </span>
+            </>
+          ) : null}
+        </div>
+
+        {/* Detalles y botón de compra */}
+        <div className="flex flex-col justify-between gap-4 overflow-y-auto p-5 sm:p-6">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-neutral-500">
+              {kickerLabel}
+            </p>
+            <h3 className="mt-1 pr-8 font-display text-2xl leading-tight text-primary-900">
+              {name}
+            </h3>
+
+            {specsLine ? (
+              <p className="mt-2 text-xs font-medium text-neutral-600">
+                {specsLine}
+              </p>
+            ) : null}
+
+            {description ? (
+              <p className="mt-4 text-sm leading-relaxed text-neutral-600">
+                {description}
+              </p>
+            ) : null}
+          </div>
+
+          <div className="border-t border-neutral-200 pt-4">
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-display text-2xl text-primary-900">
+                {formatCents(priceCents)}
+              </span>
+              <span className="text-[10px] font-medium uppercase tracking-wider text-neutral-400">
+                ARS
+              </span>
+            </div>
+
+            <button
+              type="button"
+              disabled={!canAdd}
+              onClick={() => {
+                onAddToCart();
+                onClose();
+              }}
+              className="mt-4 inline-flex h-10 w-full items-center justify-center rounded-full bg-primary-900 px-5 text-sm font-medium text-secondary-50 transition-colors hover:bg-primary-800 disabled:cursor-not-allowed disabled:bg-secondary-300 disabled:text-tertiary-500"
+            >
+              {!isReleased
+                ? "Próximamente"
+                : isOutOfStock
+                  ? "Sin stock"
+                  : "Agregar al carrito"}
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );

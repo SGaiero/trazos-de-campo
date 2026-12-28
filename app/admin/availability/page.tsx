@@ -31,7 +31,7 @@ export default function AdminAvailabilityPage() {
       <AdminPageHeader
         eyebrow="Agenda"
         title="Disponibilidad"
-        description="Definí qué fines de semana se puede retirar. El checkout muestra los sábados y domingos activos; el límite de pedidos lo marca el stock de cookies."
+        description="Definí qué días se puede retirar. Podés habilitar cualquier día de la semana y activar o desactivar fechas cuando quieras."
       />
 
       <Suspense fallback={<AvailabilitySkeleton />}>
@@ -93,7 +93,7 @@ async function AvailabilityContent() {
           <div className="p-5">
             <EmptyState
               title="Sin días de retiro configurados"
-              description="Generá tus primeros fines de semana con el formulario de la izquierda."
+              description="Generá tus primeros días disponibles con el formulario de la izquierda."
             />
           </div>
         ) : (

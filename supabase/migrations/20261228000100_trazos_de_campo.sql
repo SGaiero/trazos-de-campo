@@ -6,7 +6,8 @@
 --   * Prefijo de pedidos: `TC-` (Trazos de campo).
 --   * Nuevos campos en `products`: `artwork_type`, `technique`, `dimensions`,
 --     `framed` para fichas profesionales de dibujos/láminas.
---   * Vista `catalog_items` actualizada con esos campos.
+--   * Vista `catalog_items` actualizada con esos campos al final (Postgres no
+--     permite intercalar columnas con CREATE OR REPLACE VIEW).
 --   * Retiros habilitados para cualquier día de la semana (elegible por la
 --     dueña desde /admin/availability), eliminando la restricción de sábados
 --     y domingos.
@@ -46,7 +47,7 @@ comment on column public.products.dimensions is
 comment on column public.products.framed is
   'Indica si el dibujo se entrega enmarcado.';
 
--- 3. Vista pública del catálogo con los nuevos campos
+-- 3. Vista pública del catálogo con los nuevos campos al final
 create or replace view public.catalog_items
 with (security_invoker = true)
 as
@@ -60,10 +61,6 @@ select
   p.available_from,
   p.is_active,
   p.allergens,
-  p.artwork_type,
-  p.technique,
-  p.dimensions,
-  p.framed,
   case
     when p.kind = 'cookie' then coalesce(p.stock, 0)
     else coalesce((
@@ -100,7 +97,11 @@ select
       where ci.combo_id = p.id
     ), '[]'::jsonb)
     else '[]'::jsonb
-  end as components
+  end as components,
+  p.artwork_type,
+  p.technique,
+  p.dimensions,
+  p.framed
 from public.products p
 where p.is_active = true;
 

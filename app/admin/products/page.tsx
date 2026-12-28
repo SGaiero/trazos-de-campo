@@ -16,19 +16,19 @@ import { siteConfig } from "@/lib/config";
 import { getAdminProducts } from "@/lib/data/products";
 import { businessDateKey } from "@/lib/utils/format";
 
-export const metadata: Metadata = { title: "Productos" };
+export const metadata: Metadata = { title: "Obras y láminas" };
 
 export default function AdminProductsPage() {
   return (
     <div>
       <AdminPageHeader
         eyebrow="Catálogo"
-        title="Productos"
-        description="Gestioná cookies y combos, su stock, precios, costos y fecha de lanzamiento. Los combos descuentan stock de sus componentes en cada venta."
+        title="Obras y láminas"
+        description="Gestioná dibujos originales, láminas y sets combinados, con su stock, precios, costos, técnica y medidas."
         actions={
           <Link href="/admin/products/new" className={buttonStyles("primary", "md")}>
             <Plus className="size-4" aria-hidden />
-            Nuevo producto
+            Nueva obra
           </Link>
         }
       />
@@ -38,12 +38,9 @@ export default function AdminProductsPage() {
       </Suspense>
 
       <p className="mt-4 text-xs text-tertiary-500">
-        Archivar lo oculta del catálogo conservando su historial. Borrar lo
-        elimina definitivamente sin tocar pedidos ni movimientos: se conservan
-        los snapshots y solo se desvincula el producto. Una cookie que siga
-        siendo componente de un combo no se puede borrar. El stock de un combo
-        se calcula como el mínimo de sus componentes dividido por la cantidad
-        requerida.
+        Archivar oculta la obra del catálogo conservando su historial. Borrar la
+        elimina definitivamente sin tocar pedidos ni movimientos. Una obra que
+        siga siendo parte de un set no se puede borrar.
       </p>
     </div>
   );
@@ -64,8 +61,8 @@ async function ProductsContent() {
   const today = businessDateKey(new Date());
 
   const activeCount = products.filter((product) => product.isActive).length;
-  const cookieCount = products.filter((product) => product.kind === "cookie").length;
-  const comboCount = products.filter((product) => product.kind === "combo").length;
+  const pieceCount = products.filter((product) => product.kind === "cookie").length;
+  const setCount = products.filter((product) => product.kind === "combo").length;
   const lowStock = products.filter(
     (product) =>
       product.isActive &&
@@ -76,21 +73,21 @@ async function ProductsContent() {
     <>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Productos"
+          label="Total catálogo"
           value={String(products.length)}
           hint={`${activeCount} activos · ${products.length - activeCount} archivados`}
           icon={<Palette className="size-4" aria-hidden />}
         />
         <StatCard
-          label="Cookies"
-          value={String(cookieCount)}
+          label="Obras / láminas"
+          value={String(pieceCount)}
           hint="Con stock propio y auditable"
           icon={<Palette className="size-4" aria-hidden />}
         />
         <StatCard
-          label="Combos"
-          value={String(comboCount)}
-          hint="Stock derivado de sus componentes"
+          label="Sets"
+          value={String(setCount)}
+          hint="Stock derivado de sus obras"
           icon={<Layers className="size-4" aria-hidden />}
         />
         <StatCard
@@ -104,12 +101,12 @@ async function ProductsContent() {
       {products.length === 0 ? (
         <EmptyState
           className="mt-6"
-          title="Todavía no hay productos"
-          description="Empezá cargando una cookie individual. Después podés combinarlas en combos sin duplicar stock."
+          title="Todavía no hay obras cargadas"
+          description="Empezá cargando una lámina o un dibujo original. Después podés agruparlos en sets sin duplicar stock."
           action={
             <Link href="/admin/products/new" className={buttonStyles("primary", "md")}>
               <Plus className="size-4" aria-hidden />
-              Crear el primero
+              Cargar la primera
             </Link>
           }
         />

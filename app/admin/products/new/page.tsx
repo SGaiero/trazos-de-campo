@@ -9,15 +9,15 @@ import { buttonStyles } from "@/components/ui/button";
 import { getProductEditorData } from "@/lib/data/products";
 import { businessDateKey } from "@/lib/utils/format";
 
-export const metadata: Metadata = { title: "Nuevo producto" };
+export const metadata: Metadata = { title: "Nueva obra" };
 
 export default function NewProductPage() {
   return (
     <div>
       <AdminPageHeader
         eyebrow="Catálogo"
-        title="Nuevo producto"
-        description="Cargá una cookie individual o armá un combo con las cookies existentes. El stock inicial de una cookie se registra como movimiento auditado."
+        title="Nueva obra"
+        description="Cargá un dibujo original, una lámina o un set combinado con obras existentes."
         actions={
           <Link href="/admin/products" className={buttonStyles("ghost", "md")}>
             <ArrowLeft className="size-4" aria-hidden />

@@ -34,7 +34,7 @@ async function EditProductContent({ params }: PageProps) {
       <AdminPageHeader
         eyebrow="Catálogo"
         title={product.name}
-        description="Editá la información pública, el stock y la composición del combo. Los pedidos ya creados conservan sus precios y costos originales."
+        description="Editá la información pública, ficha técnica, stock y composición del set. Los pedidos ya creados conservan sus precios y costos originales."
         actions={
           <Link href="/admin/products" className={buttonStyles("ghost", "md")}>
             <ArrowLeft className="size-4" aria-hidden />

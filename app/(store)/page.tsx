@@ -1,121 +1,167 @@
 import type { Metadata } from "next";
-import { CalendarCheck, Palette, PenTool, Sparkles, Star } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CatalogExplorer } from "@/components/store/catalog-explorer";
-import { Badge } from "@/components/ui/badge";
-import { buttonStyles } from "@/components/ui/button";
+import { CommissionForm } from "@/components/store/commission-form";
 import { siteConfig } from "@/lib/config";
 import { getCatalog } from "@/lib/data/catalog";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export const metadata: Metadata = {
-  title: "Dibujos e ilustraciones",
+  title: "Trazos de campo — Martina Haneck",
   description:
-    "Obras originales y láminas ilustradas a mano. Reservá online y coordiná el retiro en Junín de los Andes.",
+    "Láminas, calendario 2027 y dibujos por encargo hechos a mano en Junín de los Andes.",
 };
 
-const STEPS = [
-  {
-    icon: PenTool,
-    title: "Elegí tu obra",
-    description:
-      "Dibujos originales únicos, láminas o sets combinados. El stock que ves es el real.",
-  },
-  {
-    icon: CalendarCheck,
-    title: "Elegí el día de retiro",
-    description:
-      "Seleccioná una fecha disponible en la agenda. La reserva aparta la obra al instante.",
-  },
-  {
-    icon: Palette,
-    title: "Retirá tu dibujo",
-    description:
-      "Preparamos tu obra lista para entregar. Guardá tu código o consultalo en Mis pedidos.",
-  },
-];
-
 export default function HomePage() {
+  const calendarWhatsapp = `https://wa.me/${siteConfig.contact.phone.replace(/[^\d]/g, "")}?text=${encodeURIComponent(
+    "Hola Martina! Quiero reservar el Calendario 2027 — Especies de la Patagonia.",
+  )}`;
+
   return (
     <>
-      <section className="relative overflow-hidden">
-        <div
-          className="pointer-events-none absolute -right-32 -top-32 size-[28rem] rounded-full bg-secondary-300/50 blur-3xl"
-          aria-hidden
-        />
-        <div
-          className="pointer-events-none absolute -bottom-40 -left-24 size-96 rounded-full bg-accent-100/60 blur-3xl"
-          aria-hidden
-        />
+      {/* Hero centrado minimalista */}
+      <section className="container-page py-20 text-center sm:py-28">
+        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary-100/80 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-600">
+          <span className="size-1.5 rounded-full bg-accent-600" aria-hidden />
+          Catálogo disponible · 2027
+        </span>
 
-        <div className="container-page relative grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
-          <div className="animate-fade-in">
-            <Badge tone="accent">
-              <Sparkles className="size-3.5" aria-hidden />
-              Hecho a mano en Junín de los Andes
-            </Badge>
+        <h1 className="mx-auto mt-6 max-w-2xl font-display text-5xl font-normal tracking-tight text-primary-900 sm:text-6xl lg:text-7xl">
+          {siteConfig.name}
+        </h1>
 
-            <h1 className="mt-5 max-w-xl text-pretty font-display text-5xl leading-[1.02] text-primary-900 sm:text-6xl">
-              Dibujos que nacen{" "}
-              <span className="italic text-accent-700">trazo a trazo</span> en el campo.
-            </h1>
+        <p className="mt-3 font-display text-xl italic text-tertiary-600 sm:text-2xl">
+          Martina Haneck
+        </p>
 
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-              {siteConfig.tagline} Elegí tu obra favorita, reservá el día de
-              retiro que te quede cómodo y te la preparamos con cuidado.
-            </p>
+        <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+          Láminas, calendario 2027 y dibujos por encargo hechos a mano.
+        </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="#catalogo" className={buttonStyles("primary", "lg")}>
-                Ver el catálogo
-              </Link>
-              <Link href="#como-funciona" className={buttonStyles("outline", "lg")}>
-                Cómo funciona
-              </Link>
-            </div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="#calendario"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary-900 px-6 text-sm font-medium text-secondary-50 transition-colors hover:bg-primary-800"
+          >
+            Ver Calendario 2027
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+          <Link
+            href="#catalogo"
+            className="inline-flex h-11 items-center justify-center rounded-full border border-border bg-surface px-6 text-sm font-medium text-primary-900 transition-colors hover:border-primary-300 hover:bg-secondary-100"
+          >
+            Explorar láminas
+          </Link>
+        </div>
+      </section>
 
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-primary-800">
-              <span className="flex items-center gap-2">
-                <Star className="size-4 fill-accent-500 text-accent-500" aria-hidden />
-                Obras de autor
-              </span>
-              <span className="flex items-center gap-2">
-                <PenTool className="size-4 text-accent-600" aria-hidden />
-                Stock en tiempo real
-              </span>
-              <span className="flex items-center gap-2">
-                <CalendarCheck className="size-4 text-accent-600" aria-hidden />
-                Retiro coordinado
-              </span>
+      {/* Destacado de temporada · Calendario 2027 */}
+      <section
+        id="calendario"
+        className="container-page scroll-mt-24 border-t border-border/70 py-16 sm:py-20"
+      >
+        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-500">
+          Destacado de temporada
+        </p>
+        <h2 className="mt-2 font-display text-4xl font-normal text-primary-900 sm:text-5xl">
+          Calendario 2027
+        </h2>
+
+        <div className="mt-8 grid items-center gap-8 rounded-[2rem] border border-border/80 bg-secondary-100/70 p-5 sm:gap-10 sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:p-12">
+          <div className="relative flex flex-col items-center justify-center rounded-2xl bg-secondary-200/40 px-5 pb-6 pt-12 sm:px-8 sm:pb-8 sm:pt-14">
+            <span className="absolute left-4 top-4 rounded-full border border-border/60 bg-surface px-3 py-1 text-[11px] font-semibold text-primary-900 shadow-xs">
+              Edición 2027
+            </span>
+
+            <div className="w-full max-w-[270px] rounded-2xl border border-border bg-surface p-4 text-center shadow-soft sm:p-5">
+              <p className="text-[11px] font-medium tracking-[0.2em] text-tertiary-500">
+                • 2027 •
+              </p>
+
+              <div className="relative mt-3 aspect-[4/5] w-full overflow-hidden rounded-xl bg-secondary-50">
+                <Image
+                  src={siteConfig.heroImageUrl}
+                  alt="Dibujo a lápiz de un martín pescador sobre una rama"
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 75vw, 270px"
+                  className="object-cover object-center"
+                />
+              </div>
+
+              <div className="mt-4">
+                <p className="font-display text-base leading-snug text-primary-900">
+                  Especies de la Patagonia
+                </p>
+                <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.16em] text-tertiary-500">
+                  Flora · Fauna · Hongos
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <div className="absolute -inset-3 rotate-2 rounded-[2.5rem] bg-secondary-300/70" aria-hidden />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-secondary-50 shadow-lift">
-              <Image
-                src={siteConfig.heroImageUrl}
-                alt="Dibujo a lápiz de un martín pescador sobre una rama"
-                fill
-                priority
-                sizes="(min-width: 1024px) 40vw, 90vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-4 -left-4 rounded-2xl border border-border bg-surface px-4 py-3 shadow-lift sm:-left-8">
-              <p className="font-display text-2xl text-primary-900">
-                Retiro a elección
-              </p>
-              <p className="text-xs text-muted">en Junín de los Andes</p>
+          <div className="min-w-0">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-500">
+              Único modelo · 12 meses ilustrados
+            </p>
+            <h3 className="mt-2 text-pretty font-display text-2xl font-normal leading-tight text-primary-900 sm:text-3xl lg:text-4xl">
+              Calendario 2027 — Especies de la Patagonia
+            </h3>
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">
+              Un único calendario ilustrado con temáticas de la naturaleza,
+              orientado a las especies de la Patagonia. Cada mes acompaña tus
+              días con una ilustración original hecha a mano con lápices de
+              colores.
+            </p>
+
+            <ul className="mt-5 space-y-2.5 text-xs text-primary-800 sm:text-sm">
+              <li className="flex items-start gap-2.5">
+                <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent-600" aria-hidden />
+                <span>12 meses ilustrados con especies de flora, fauna y hongos patagónicos.</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent-600" aria-hidden />
+                <span>Impreso en papel ilustración mate de excelente calidad y gramaje.</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent-600" aria-hidden />
+                <span>Entregas y envíos a coordinar por WhatsApp o Instagram.</span>
+              </li>
+            </ul>
+
+            <div className="mt-8 flex flex-col gap-4 border-t border-border/80 pt-6 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-500">
+                  Precio
+                </p>
+                <div className="mt-1 flex items-baseline gap-1.5">
+                  <span className="font-display text-3xl text-primary-900">
+                    $30.000
+                  </span>
+                  <span className="text-xs font-medium uppercase tracking-wider text-tertiary-500">
+                    ARS
+                  </span>
+                </div>
+              </div>
+
+              <a
+                href={calendarWhatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-11 w-full items-center justify-center rounded-full bg-primary-900 px-6 text-sm font-medium text-secondary-50 transition-colors hover:bg-primary-800 sm:w-auto"
+              >
+                Agregar al carrito
+              </a>
             </div>
           </div>
         </div>
       </section>
 
       {!isSupabaseConfigured() ? (
-        <div className="container-page">
+        <div className="container-page pb-6">
           <div className="rounded-2xl border border-warning-100 bg-warning-50 px-5 py-4 text-sm text-warning-700">
             <strong className="font-semibold">Modo sin configurar:</strong> agregá
             tus credenciales de Supabase en <code>.env.local</code> y corré las
@@ -124,23 +170,20 @@ export default function HomePage() {
         </div>
       ) : null}
 
-      <section id="catalogo" className="container-page scroll-mt-24 py-14 lg:py-20">
-        <div className="mb-9 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-accent-700">
-              Catálogo
-            </p>
-            <h2 className="mt-2 font-display text-4xl text-primary-900">
-              Obras disponibles
-            </h2>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-              Cada original es pieza única. Los sets combinados descuentan el
-              stock real de cada lámina o dibujo incluido.
-            </p>
-          </div>
-          <p className="flex items-center gap-2 text-xs text-tertiary-500">
-            <span className="size-2 animate-pulse rounded-full bg-success-500" aria-hidden />
-            Stock actualizado en cada reserva
+      {/* Disponibles ahora · Láminas */}
+      <section
+        id="catalogo"
+        className="container-page scroll-mt-24 border-t border-border/70 py-16 sm:py-20"
+      >
+        <div className="mb-2">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-500">
+            Disponibles ahora
+          </p>
+          <h2 className="mt-2 font-display text-4xl font-normal text-primary-900 sm:text-5xl">
+            Láminas
+          </h2>
+          <p className="mt-2 max-w-xl text-sm text-muted">
+            Reproducciones de mis ilustraciones listas para enmarcar.
           </p>
         </div>
 
@@ -149,52 +192,31 @@ export default function HomePage() {
         </Suspense>
       </section>
 
-      <section id="como-funciona" className="scroll-mt-24 border-y border-border bg-secondary-100/70">
-        <div className="container-page py-14 lg:py-18">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-widest text-accent-700">
-              Cómo funciona
+      {/* A pedido · Dibujos por encargo */}
+      <section
+        id="encargos"
+        className="container-page scroll-mt-24 border-t border-border/70 py-16 sm:py-20"
+      >
+        <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-500">
+              A pedido
             </p>
-            <h2 className="mt-2 font-display text-4xl text-primary-900">
-              De la reserva a tu pared
+            <h2 className="mt-2 font-display text-4xl font-normal text-primary-900 sm:text-5xl">
+              Dibujos por encargo
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              Sin pasarela de pago: reservás online, coordinamos el día de
-              entrega y abonás al retirar.
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+              Realizo ilustraciones originales hechas a mano en lápices de
+              colores sobre papel de calidad. Puede ser flora, fauna, tu
+              mascota, un paisaje o una idea especial para regalar.
+            </p>
+            <p className="mt-3 max-w-md text-xs leading-relaxed text-tertiary-500">
+              Completá el formulario para armar tu consulta y enviámela directo
+              por WhatsApp sin compromiso.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {STEPS.map((step, index) => (
-              <div key={step.title} className="card p-6">
-                <div className="flex items-center justify-between">
-                  <span className="flex size-11 items-center justify-center rounded-2xl bg-primary-900 text-secondary-50">
-                    <step.icon className="size-5" aria-hidden />
-                  </span>
-                  <span className="font-display text-3xl text-tertiary-300">
-                    0{index + 1}
-                  </span>
-                </div>
-                <h3 className="mt-5 font-display text-xl text-primary-900">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {step.description}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-8 text-center text-sm text-muted">
-            ¿Ya reservaste?{" "}
-            <Link
-              href="/mis-pedidos"
-              className="font-medium text-accent-700 hover:text-accent-800"
-            >
-              Buscá tu pedido
-            </Link>{" "}
-            con tu email y teléfono.
-          </p>
+          <CommissionForm />
         </div>
       </section>
     </>
@@ -208,15 +230,17 @@ async function CatalogSection() {
 
 function CatalogSkeleton() {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {Array.from({ length: 6 }).map((_, index) => (
-        <div key={index} className="card overflow-hidden">
-          <div className="aspect-[4/3] animate-pulse bg-secondary-200" />
+        <div
+          key={index}
+          className="overflow-hidden rounded-2xl border border-border/80 bg-surface"
+        >
+          <div className="aspect-[4/3] animate-pulse bg-secondary-100" />
           <div className="space-y-3 p-5">
+            <div className="h-3 w-16 animate-pulse rounded bg-secondary-200" />
             <div className="h-5 w-2/3 animate-pulse rounded bg-secondary-200" />
-            <div className="h-3 w-full animate-pulse rounded bg-secondary-100" />
             <div className="h-3 w-4/5 animate-pulse rounded bg-secondary-100" />
-            <div className="mt-5 h-11 w-full animate-pulse rounded-full bg-secondary-100" />
           </div>
         </div>
       ))}

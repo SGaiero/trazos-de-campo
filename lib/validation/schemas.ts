@@ -71,6 +71,10 @@ export const productSchema = z.object({
   availableFrom: dateString,
   isActive: z.boolean(),
   allergens: z.array(z.string().trim().min(1).max(40)).max(20),
+  artworkType: z.enum(["original", "print"]).nullable().optional(),
+  technique: z.string().trim().max(160).optional().default(""),
+  dimensions: z.string().trim().max(120).optional().default(""),
+  framed: z.boolean().optional().default(false),
   images: z.array(z.url("Cada imagen debe ser una URL válida")).max(6),
   components: z
     .array(

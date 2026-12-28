@@ -49,6 +49,7 @@ export async function saveProductAction(
     return { error: "La composición del combo es inválida." };
   }
 
+  const rawArtworkType = String(formData.get("artworkType") ?? "").trim();
   const parsed = productSchema.safeParse({
     id: formData.get("id") || undefined,
     kind: formData.get("kind"),
@@ -61,6 +62,13 @@ export async function saveProductAction(
     availableFrom: formData.get("availableFrom"),
     isActive: formData.get("isActive") === "on",
     allergens: splitLines(formData.get("allergens")),
+    artworkType:
+      rawArtworkType === "original" || rawArtworkType === "print"
+        ? rawArtworkType
+        : null,
+    technique: String(formData.get("technique") ?? ""),
+    dimensions: String(formData.get("dimensions") ?? ""),
+    framed: formData.get("framed") === "on",
     images: [],
     components,
   });
@@ -91,7 +99,7 @@ export async function saveProductAction(
       .maybeSingle();
 
     if (existingError || !existing) {
-      return { error: "El producto ya no existe." };
+      return { error: "La obra ya no existe." };
     }
 
     existingKind = existing.kind as ProductKind;
@@ -101,7 +109,7 @@ export async function saveProductAction(
   const stock = kind === "cookie" ? (input.stock ?? 0) : null;
 
   if (kind === "combo" && input.components.length === 0) {
-    return { error: "Un combo necesita al menos una cookie." };
+    return { error: "Un set necesita al menos una obra." };
   }
 
   const imageResolution = await resolveProductImages(supabase, formData);
@@ -127,6 +135,10 @@ export async function saveProductAction(
           available_from: input.availableFrom,
           is_active: input.isActive,
           allergens: input.allergens,
+          artwork_type: input.artworkType ?? null,
+          technique: input.technique ?? "",
+          dimensions: input.dimensions ?? "",
+          framed: Boolean(input.framed),
         })
         .eq("id", productId);
 
@@ -144,6 +156,10 @@ export async function saveProductAction(
           available_from: input.availableFrom,
           is_active: input.isActive,
           allergens: input.allergens,
+          artwork_type: input.artworkType ?? null,
+          technique: input.technique ?? "",
+          dimensions: input.dimensions ?? "",
+          framed: Boolean(input.framed),
         })
         .select("id")
         .single();

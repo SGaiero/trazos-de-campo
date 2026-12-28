@@ -17,7 +17,7 @@ export function LowStock({
         <div>
           <h2 className="font-display text-xl text-primary-900">Stock bajo</h2>
           <p className="mt-1 text-xs text-muted">
-            Cookies con {threshold} unidades o menos
+            Obras y láminas con {threshold} unidades o menos
           </p>
         </div>
         <Badge tone={products.length > 0 ? "warning" : "success"}>
