@@ -82,8 +82,8 @@ export function ProductCard({ item }: { item: CatalogItem }) {
           hasImages ? "cursor-pointer" : "",
         ].join(" ")}
       >
-        {/* Portada vertical (4:5) a sangre: encaja mejor con láminas A4/A3 sin recortar la parte superior/inferior */}
-        <div className="relative aspect-[4/5] w-full overflow-hidden bg-secondary-100">
+        {/* Portada vertical (3:4) sin zoom: muestra el dibujo completo y redondea las 4 esquinas para ocultar bordes oscuros */}
+        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-secondary-100">
           <ProductCardCarousel
             images={item.images}
             name={item.name}
@@ -111,17 +111,17 @@ export function ProductCard({ item }: { item: CatalogItem }) {
           ) : null}
         </div>
 
-        <div className="flex flex-1 flex-col p-5">
+        <div className="flex flex-1 flex-col p-4">
           <p className="text-[10px] font-semibold uppercase tracking-widest text-tertiary-500">
             {kickerLabel}
           </p>
 
-          <h3 className="mt-1 font-display text-xl leading-snug text-primary-900">
+          <h3 className="mt-1 font-display text-lg leading-snug text-primary-900">
             {item.name}
           </h3>
 
           {specsLine ? (
-            <p className="mt-1 text-xs text-tertiary-500">{specsLine}</p>
+            <p className="mt-1 line-clamp-2 text-xs text-tertiary-500">{specsLine}</p>
           ) : item.description ? (
             <p className="mt-1 line-clamp-2 text-xs text-tertiary-500">
               {item.description}
@@ -134,10 +134,10 @@ export function ProductCard({ item }: { item: CatalogItem }) {
             </p>
           ) : null}
 
-          <div className="mt-auto pt-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4">
+          <div className="mt-auto pt-3">
+            <div className="flex items-center justify-between gap-2 border-t border-border/60 pt-3">
               <div className="flex items-baseline gap-1">
-                <span className="font-display text-lg text-primary-900">
+                <span className="font-display text-base text-primary-900">
                   {formatCents(item.priceCents)}
                 </span>
                 <span className="text-[10px] font-medium uppercase tracking-wider text-tertiary-400">
@@ -152,13 +152,13 @@ export function ProductCard({ item }: { item: CatalogItem }) {
                   e.stopPropagation();
                   handleAddToCart();
                 }}
-                className="inline-flex h-8 shrink-0 items-center justify-center rounded-full bg-primary-900 px-4 text-xs font-medium text-secondary-50 transition-colors hover:bg-primary-800 disabled:cursor-not-allowed disabled:bg-secondary-300 disabled:text-tertiary-500"
+                className="inline-flex h-8 shrink-0 items-center justify-center rounded-full bg-primary-900 px-3.5 text-xs font-medium text-secondary-50 transition-colors hover:bg-primary-800 disabled:cursor-not-allowed disabled:bg-secondary-300 disabled:text-tertiary-500"
               >
                 {!isReleased
-                  ? "Próximamente"
+                  ? "Pronto"
                   : isOutOfStock
-                    ? "Sin stock"
-                    : "Agregar al carrito"}
+                    ? "Agotado"
+                    : "Agregar"}
               </button>
             </div>
           </div>
@@ -234,7 +234,7 @@ function ProductCardCarousel({
         alt={images[0].alt || name}
         fill
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        className="object-cover"
       />
     );
   }
@@ -384,14 +384,16 @@ function ArtworkLightbox({
           <X className="size-4" aria-hidden />
         </button>
 
-        {/* Imagen completa en proporción natural, sin recorte */}
+        {/* Imagen completa en proporción natural, sin zoom: rounded-[22px] enmascara las esquinas oscuras sin recortar el dibujo */}
         <div className="relative flex items-center justify-center bg-neutral-100 p-4 sm:p-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={current.url}
-            alt={current.alt || name}
-            className="max-h-[55vh] w-auto max-w-full rounded-lg object-contain lg:max-h-[80vh]"
-          />
+          <div className="overflow-hidden rounded-[22px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={current.url}
+              alt={current.alt || name}
+              className="block max-h-[55vh] w-auto max-w-full object-contain lg:max-h-[80vh]"
+            />
+          </div>
 
           {total > 1 ? (
             <>

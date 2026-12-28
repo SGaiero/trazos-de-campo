@@ -77,7 +77,7 @@ export function CatalogExplorer({ items }: { items: CatalogItem[] }) {
           description="Probá seleccionando otra categoría del catálogo."
         />
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {visible.map((item) => (
             <ProductCard key={item.id} item={item} />
           ))}
