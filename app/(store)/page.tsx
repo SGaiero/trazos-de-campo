@@ -22,46 +22,48 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Hero centrado minimalista */}
-      <section className="container-page py-20 text-center sm:py-28">
-        <span className="inline-flex items-center gap-2 rounded-full border border-tertiary-200 bg-tertiary-100/80 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-700">
-          <span className="size-1.5 rounded-full bg-accent-500" aria-hidden />
-          Catálogo disponible · 2027
-        </span>
+      {/* Hero centrado con banda de color de ancho completo */}
+      <section className="border-b border-secondary-300/70 bg-secondary-200/75">
+        <div className="container-page py-20 text-center sm:py-28">
+          <span className="inline-flex items-center gap-2 rounded-full border border-accent-300 bg-surface/80 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-700">
+            <span className="size-1.5 rounded-full bg-accent-500" aria-hidden />
+            Catálogo disponible · 2027
+          </span>
 
-        <h1 className="mx-auto mt-6 max-w-2xl font-display text-5xl font-normal tracking-tight text-primary-900 sm:text-6xl lg:text-7xl">
-          {siteConfig.name}
-        </h1>
+          <h1 className="mx-auto mt-6 max-w-2xl font-display text-5xl font-normal tracking-tight text-primary-900 sm:text-6xl lg:text-7xl">
+            {siteConfig.name}
+          </h1>
 
-        <p className="mt-3 font-display text-xl italic text-accent-600 sm:text-2xl">
-          Martina Haneck
-        </p>
+          <p className="mt-3 font-display text-xl italic text-accent-600 sm:text-2xl">
+            Martina Haneck
+          </p>
 
-        <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-muted sm:text-base">
-          Láminas, calendario 2027 y dibujos por encargo hechos a mano.
-        </p>
+          <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-primary-800/80 sm:text-base">
+            Láminas, calendario 2027 y dibujos por encargo hechos a mano.
+          </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="#calendario"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary-900 px-6 text-sm font-medium text-secondary-50 transition-colors hover:bg-primary-700"
-          >
-            Ver Calendario 2027
-            <ArrowRight className="size-4" aria-hidden />
-          </Link>
-          <Link
-            href="#catalogo"
-            className="inline-flex h-11 items-center justify-center rounded-full border border-tertiary-300 bg-tertiary-50 px-6 text-sm font-medium text-tertiary-800 transition-colors hover:border-tertiary-400 hover:bg-tertiary-100"
-          >
-            Explorar láminas
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="#calendario"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary-900 px-6 text-sm font-medium text-secondary-50 transition-colors hover:bg-primary-700"
+            >
+              Ver Calendario 2027
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+            <Link
+              href="#catalogo"
+              className="inline-flex h-11 items-center justify-center rounded-full border border-tertiary-400 bg-tertiary-100/90 px-6 text-sm font-medium text-tertiary-800 transition-colors hover:bg-tertiary-200"
+            >
+              Explorar láminas
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* Destacado de temporada · Calendario 2027 */}
       <section
         id="calendario"
-        className="container-page scroll-mt-24 border-t border-border/70 py-16 sm:py-20"
+        className="container-page scroll-mt-24 py-16 sm:py-20"
       >
         <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-600">
           Destacado de temporada
@@ -70,13 +72,13 @@ export default function HomePage() {
           Calendario 2027
         </h2>
 
-        <div className="mt-8 grid items-center gap-8 rounded-[2rem] border border-tertiary-200/80 bg-tertiary-100/70 p-5 sm:gap-10 sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:p-12">
-          <div className="relative flex flex-col items-center justify-center rounded-2xl bg-secondary-400/30 px-5 pb-6 pt-12 sm:px-8 sm:pb-8 sm:pt-14">
+        <div className="mt-8 grid items-center gap-8 rounded-[2rem] border border-tertiary-300/80 bg-tertiary-200/70 p-5 sm:gap-10 sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:p-12">
+          <div className="relative flex flex-col items-center justify-center rounded-2xl bg-secondary-300/60 px-5 pb-6 pt-12 sm:px-8 sm:pb-8 sm:pt-14">
             <span className="absolute left-4 top-4 rounded-full bg-accent-500 px-3 py-1 text-[11px] font-semibold text-white shadow-xs">
               Edición 2027
             </span>
 
-            <div className="w-full max-w-[270px] rounded-2xl border border-secondary-300 bg-surface p-4 text-center shadow-soft sm:p-5">
+            <div className="w-full max-w-[270px] rounded-2xl border border-secondary-400/60 bg-surface p-4 text-center shadow-soft sm:p-5">
               <p className="text-[11px] font-medium tracking-[0.2em] text-accent-600">
                 • 2027 •
               </p>
@@ -96,7 +98,7 @@ export default function HomePage() {
                 <p className="font-display text-base leading-snug text-primary-900">
                   Especies de la Patagonia
                 </p>
-                <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.16em] text-tertiary-500">
+                <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.16em] text-tertiary-600">
                   Flora · Fauna · Hongos
                 </p>
               </div>
@@ -104,20 +106,20 @@ export default function HomePage() {
           </div>
 
           <div className="min-w-0">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-600">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-700">
               Único modelo · 12 meses ilustrados
             </p>
             <h3 className="mt-2 text-pretty font-display text-2xl font-normal leading-tight text-primary-900 sm:text-3xl lg:text-4xl">
               Calendario 2027 — Especies de la Patagonia
             </h3>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-primary-800/80">
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-primary-900/80">
               Un único calendario ilustrado con temáticas de la naturaleza,
               orientado a las especies de la Patagonia. Cada mes acompaña tus
               días con una ilustración original hecha a mano con lápices de
               colores.
             </p>
 
-            <ul className="mt-5 space-y-2.5 text-xs text-primary-800 sm:text-sm">
+            <ul className="mt-5 space-y-2.5 text-xs text-primary-900 sm:text-sm">
               <li className="flex items-start gap-2.5">
                 <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent-500" aria-hidden />
                 <span>12 meses ilustrados con especies de flora, fauna y hongos patagónicos.</span>
@@ -132,16 +134,16 @@ export default function HomePage() {
               </li>
             </ul>
 
-            <div className="mt-8 flex flex-col gap-4 border-t border-tertiary-200/80 pt-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="mt-8 flex flex-col gap-4 border-t border-tertiary-400/50 pt-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-600">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-700">
                   Precio
                 </p>
                 <div className="mt-1 flex items-baseline gap-1.5">
                   <span className="font-display text-3xl text-primary-900">
                     $30.000
                   </span>
-                  <span className="text-xs font-medium uppercase tracking-wider text-tertiary-600">
+                  <span className="text-xs font-medium uppercase tracking-wider text-tertiary-700">
                     ARS
                   </span>
                 </div>
@@ -151,7 +153,7 @@ export default function HomePage() {
                 href={calendarWhatsapp}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-11 w-full items-center justify-center rounded-full bg-tertiary-600 px-6 text-sm font-medium text-white transition-colors hover:bg-tertiary-700 sm:w-auto"
+                className="inline-flex h-11 w-full items-center justify-center rounded-full bg-tertiary-700 px-6 text-sm font-medium text-white transition-colors hover:bg-tertiary-800 sm:w-auto"
               >
                 Agregar al carrito
               </a>
@@ -176,7 +178,7 @@ export default function HomePage() {
         className="container-page scroll-mt-24 border-t border-border/70 py-16 sm:py-20"
       >
         <div className="mb-2">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-500">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-600">
             Disponibles ahora
           </p>
           <h2 className="mt-2 font-display text-4xl font-normal text-primary-900 sm:text-5xl">
@@ -192,25 +194,25 @@ export default function HomePage() {
         </Suspense>
       </section>
 
-      {/* A pedido · Dibujos por encargo */}
+      {/* A pedido · Dibujos por encargo con banda de color acento */}
       <section
         id="encargos"
-        className="container-page scroll-mt-24 border-t border-border/70 py-16 sm:py-20"
+        className="scroll-mt-24 border-t border-accent-300/70 bg-accent-200/55 py-16 sm:py-20"
       >
-        <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+        <div className="container-page grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-500">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-700">
               A pedido
             </p>
             <h2 className="mt-2 font-display text-4xl font-normal text-primary-900 sm:text-5xl">
               Dibujos por encargo
             </h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-primary-900/80">
               Realizo ilustraciones originales hechas a mano en lápices de
               colores sobre papel de calidad. Puede ser flora, fauna, tu
               mascota, un paisaje o una idea especial para regalar.
             </p>
-            <p className="mt-3 max-w-md text-xs leading-relaxed text-tertiary-500">
+            <p className="mt-3 max-w-md text-xs leading-relaxed text-accent-800/80">
               Completá el formulario para armar tu consulta y enviámela directo
               por WhatsApp sin compromiso.
             </p>
