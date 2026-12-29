@@ -5,11 +5,11 @@
  * JS config (loaded from `app/globals.css` with `@config`) because it gives us
  * one typed, scalable palette that can be changed in a single place.
  *
- * Naming convention (3-color earth palette):
- *   primary   -> Old Street  (#825F53) — headings, brand, primary buttons
- *   secondary -> Cake Mix    (#D6C3B0) — warm sandy cream surfaces & borders
- *   tertiary  -> Ode to Toad (#AEAD95) — muted sage-olive blocks, labels, CTAs
- *   accent    -> Old Street  (#825F53) — highlights, badges, active filters, rings
+ * Naming convention (Botanical Sakura palette):
+ *   primary   -> Olive Moss  (#8E8B63) — headings, brand, primary buttons
+ *   secondary -> Blush Petal (#EDDADA) — soft rose-cream surfaces & frames
+ *   tertiary  -> Pale Matcha (#D6D4AD) — botanical olive blocks, labels, CTAs
+ *   accent    -> Dusty Rose  (#CB8587) — highlights, badges, active filters, rings
  *   semantic  -> background, surface, foreground, muted, border, success,
  *                warning, danger, info
  *
@@ -24,94 +24,94 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Old Street (#825F53)
+        // Olive Moss (#8E8B63)
         primary: {
-          50: "#F7F2F0",
-          100: "#EDE3DF",
-          200: "#DBC7BF",
-          300: "#C2A397",
-          400: "#A37E70",
-          500: "#825F53",
-          600: "#6F5046",
-          700: "#5C4138",
-          800: "#4A342D",
-          900: "#3A2923",
-          950: "#241915",
+          50: "#F7F7F1",
+          100: "#EEEDE0",
+          200: "#D6D4AD",
+          300: "#C2C096",
+          400: "#A8A57C",
+          500: "#8E8B63",
+          600: "#757251",
+          700: "#5E5C41",
+          800: "#4A4933",
+          900: "#3A3928",
+          950: "#242318",
         },
-        // Cake Mix (#D6C3B0)
+        // Blush Petal (#EDDADA)
         secondary: {
-          50: "#FBF8F4",
-          100: "#F5EEE6",
-          200: "#EBE0D3",
-          300: "#E0D1C0",
-          400: "#D6C3B0",
-          500: "#C2AB94",
-          600: "#A88F77",
-          700: "#87715D",
-          800: "#685647",
-          900: "#4D4035",
+          50: "#FCF8F8",
+          100: "#F6ECEC",
+          200: "#EDDADA",
+          300: "#E2C6C6",
+          400: "#D6AEAE",
+          500: "#C49191",
+          600: "#A87474",
+          700: "#865A5A",
+          800: "#674545",
+          900: "#4B3333",
         },
-        // Ode to Toad (#AEAD95)
+        // Pale Matcha / Olive (#D6D4AD / #8E8B63)
         tertiary: {
-          50: "#F6F6F2",
-          100: "#ECECE4",
-          200: "#DADAC9",
-          300: "#C4C4AF",
-          400: "#AEAD95",
-          500: "#8F8E75",
-          600: "#72715A",
-          700: "#5A5A46",
-          800: "#464637",
-          900: "#35352A",
+          50: "#F9F9F2",
+          100: "#EFEFD9",
+          200: "#D6D4AD",
+          300: "#C1BF95",
+          400: "#A7A579",
+          500: "#8E8B63",
+          600: "#716E4D",
+          700: "#5A583D",
+          800: "#46442F",
+          900: "#353424",
         },
-        // Accent -> Old Street (#825F53)
+        // Dusty Rose (#CB8587)
         accent: {
-          50: "#F8F3F1",
-          100: "#EEE3DF",
-          200: "#DDC7BF",
-          300: "#C4A396",
-          400: "#A47E70",
-          500: "#825F53",
-          600: "#6E4F44",
-          700: "#5A4037",
-          800: "#47322B",
-          900: "#362621",
+          50: "#FBF4F4",
+          100: "#F5E5E5",
+          200: "#EDDADA",
+          300: "#DFAFAF",
+          400: "#D4989A",
+          500: "#CB8587",
+          600: "#B16A6C",
+          700: "#915355",
+          800: "#724143",
+          900: "#563233",
         },
-        background: "#F7F2EC",
+        background: "#FBF7F6",
         surface: "#FFFFFF",
-        "surface-muted": "#EFE7DD",
-        foreground: "#3A2923",
-        muted: "#6E6D58",
-        border: "#E0D3C4",
+        "surface-muted": "#F3EBEB",
+        foreground: "#3A3928",
+        muted: "#6E6C4E",
+        border: "#E6D5D5",
         success: {
-          50: "#F4F5EE",
-          100: "#E6E8D8",
-          500: "#72715A",
-          600: "#5B5B47",
-          700: "#474737",
+          50: "#F6F6EE",
+          100: "#E9E9D5",
+          500: "#716E4D",
+          600: "#5A583D",
+          700: "#46442F",
         },
         warning: {
-          50: "#FAF5EE",
-          100: "#F0E4D2",
-          500: "#A88454",
-          600: "#896A42",
-          700: "#6C5334",
+          50: "#FBF7EE",
+          100: "#F2E7CF",
+          500: "#A9894C",
+          600: "#8A6F3C",
+          700: "#6C562F",
         },
         danger: {
-          50: "#F8F1EF",
-          100: "#EEDDD9",
-          500: "#9B5246",
-          600: "#7E4137",
-          700: "#64332B",
+          50: "#FBF2F2",
+          100: "#F4DEDE",
+          500: "#B16A6C",
+          600: "#915355",
+          700: "#724143",
         },
         info: {
-          50: "#F5F5F0",
-          100: "#E7E7DC",
-          500: "#7B7A62",
-          600: "#62614E",
-          700: "#4C4C3D",
+          50: "#F6F6EE",
+          100: "#E9E9D5",
+          500: "#8E8B63",
+          600: "#716E4D",
+          700: "#5A583D",
         },
-        ink: "#211714",
+        ink: "#212016",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
