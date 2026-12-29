@@ -46,14 +46,14 @@ export default function HomePage() {
       {/* Hero inspirado en un cuaderno de campo de la estepa patagónica */}
       <section className="relative overflow-hidden">
         <div className="container-page relative py-20 text-center sm:py-28">
-          {/* Ilustraciones botánicas y de fauna sutiles visibles tanto en celu como en compu */}
-          <BotanicalSprig className="pointer-events-none absolute -left-3 top-8 w-16 -rotate-12 text-tertiary-400/50 sm:w-20 lg:-left-4 lg:top-10 lg:w-28 xl:left-2" />
-          <FlyingBirdsMotif className="pointer-events-none absolute right-2 top-6 w-16 text-primary-700/35 sm:right-10 sm:top-12 sm:w-24 lg:right-20 xl:w-28" />
+          {/* Ilustraciones botánicas y de fauna sutiles (las de arriba solo en compu para no recargar el celu) */}
+          <BotanicalSprig className="pointer-events-none absolute -left-4 top-10 hidden w-28 -rotate-12 text-tertiary-400/50 lg:block xl:left-2" />
+          <FlyingBirdsMotif className="pointer-events-none absolute right-10 top-12 hidden w-24 text-primary-700/35 sm:block lg:right-20 xl:w-28" />
+          <BirdMotif className="pointer-events-none absolute left-20 top-16 hidden w-10 rotate-6 text-primary-600/35 md:block lg:left-28" />
           <MushroomMotif className="pointer-events-none absolute bottom-10 left-3 w-9 -rotate-6 text-accent-500/45 sm:bottom-12 sm:w-10 lg:bottom-14 lg:left-14 lg:w-12 xl:left-24" />
           <SteppeGrassMotif className="pointer-events-none absolute bottom-6 right-12 w-12 text-tertiary-500/40 sm:bottom-10 sm:left-28 sm:right-auto sm:w-14 xl:w-16" />
           <FernFrondMotif className="pointer-events-none absolute -right-2 bottom-8 w-12 rotate-12 text-tertiary-400/45 sm:w-16 lg:-right-2 lg:bottom-10 lg:w-20 xl:right-6" />
           <ChanterelleMotif className="pointer-events-none absolute bottom-14 right-24 hidden w-14 text-accent-500/40 xl:block" />
-          <BirdMotif className="pointer-events-none absolute left-10 top-6 w-7 rotate-6 text-primary-600/35 sm:left-20 sm:top-14 sm:w-9 md:top-16 md:w-10 lg:left-28" />
 
           <span className="inline-flex items-center gap-2 rounded-full border border-tertiary-200 bg-surface/80 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-700 shadow-xs backdrop-blur-xs">
             <span className="size-1.5 rounded-full bg-accent-500" aria-hidden />
