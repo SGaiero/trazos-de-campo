@@ -41,8 +41,9 @@ function isSupportedImageFile(file: File) {
 }
 
 /**
- * Carga una imagen con `createImageBitmap` y, si el navegador móvil no lo soporta
- * (p. ej. algunos Safari/iOS con HEIC o perfiles de color raros), usa `<img>` como respaldo.
+ * Carga una imagen priorizando `<img>` (`HTMLImageElement`), que es mucho más
+ * confiable en Safari/iOS y con fotos HDR/Display P3 (evita el bug donde
+ * `createImageBitmap` dibuja un rectángulo negro en canvas sin tirar error).
  */
 async function loadDrawableImage(
   file: File,
@@ -52,6 +53,28 @@ async function loadDrawableImage(
   height: number;
   cleanup: () => void;
 }> {
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new window.Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error("img-load-failed"));
+      el.src = objectUrl;
+    });
+
+    if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+      return {
+        source: img,
+        width: img.naturalWidth,
+        height: img.naturalHeight,
+        cleanup: () => URL.revokeObjectURL(objectUrl),
+      };
+    }
+    URL.revokeObjectURL(objectUrl);
+  } catch {
+    URL.revokeObjectURL(objectUrl);
+  }
+
   if (typeof createImageBitmap === "function") {
     try {
       const bitmap = await createImageBitmap(file);
@@ -62,33 +85,40 @@ async function loadDrawableImage(
         cleanup: () => bitmap.close(),
       };
     } catch {
-      // Fallback a HTMLImageElement abajo.
+      // Sigue al error amigable abajo.
     }
   }
 
-  const objectUrl = URL.createObjectURL(file);
-  try {
-    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
-      const el = new window.Image();
-      el.onload = () => resolve(el);
-      el.onerror = () =>
-        reject(
-          new Error(
-            `No se pudo abrir "${file.name}". Si es una foto .HEIC de iPhone, probá guardarla o compartirla como JPG.`,
-          ),
-        );
-      el.src = objectUrl;
-    });
+  throw new Error(
+    `No se pudo abrir "${file.name}". Si es una foto .HEIC de iPhone, probá guardarla o compartirla como JPG.`,
+  );
+}
 
-    return {
-      source: img,
-      width: img.naturalWidth || img.width,
-      height: img.naturalHeight || img.height,
-      cleanup: () => URL.revokeObjectURL(objectUrl),
-    };
-  } catch (err) {
-    URL.revokeObjectURL(objectUrl);
-    throw err;
+/**
+ * Detecta el bug típico de Safari/iOS donde el canvas queda completamente negro
+ * tras `drawImage` con ciertas fotos grandes o con perfil de color especial.
+ */
+function isCanvasAllBlack(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+) {
+  try {
+    const cols = 5;
+    const rows = 5;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x = Math.min(width - 1, Math.floor(((c + 0.5) / cols) * width));
+        const y = Math.min(height - 1, Math.floor(((r + 0.5) / rows) * height));
+        const [red, green, blue] = ctx.getImageData(x, y, 1, 1).data;
+        if (red > 3 || green > 3 || blue > 3) {
+          return false;
+        }
+      }
+    }
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -137,6 +167,20 @@ async function normalizeProductImage(
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(loaded.source, 0, 0, outWidth, outHeight);
+
+    if (isCanvasAllBlack(ctx, outWidth, outHeight)) {
+      const canFallbackOriginal =
+        ["image/jpeg", "image/png", "image/webp"].includes(file.type) &&
+        file.size <= PRODUCT_IMAGE_MAX_BYTES;
+
+      if (canFallbackOriginal) {
+        return { file, warning };
+      }
+
+      throw new Error(
+        `El navegador no pudo procesar "${file.name}" correctamente (quedó en negro). Probá sacarle una captura o convertirla a JPG.`,
+      );
+    }
 
     let blob = await canvasToJpegBlob(canvas, 0.86);
     if (blob && blob.size > 900 * 1024) {
