@@ -9,10 +9,15 @@ import {
   BirdMotif,
   BotanicalDivider,
   BotanicalSprig,
-  HorseMotif,
+  ChanterelleMotif,
+  FeatherMotif,
+  FernFrondMotif,
+  FlyingBirdsMotif,
   MushroomMotif,
   PatagonianHorizon,
   SketchUnderline,
+  SteppeFlowerSprig,
+  SteppeGrassMotif,
   WildflowerMotif,
 } from "@/components/store/field-motifs";
 import { siteConfig } from "@/lib/config";
@@ -29,7 +34,7 @@ const FIELD_PILLARS = [
   { label: "Hongos", Icon: MushroomMotif },
   { label: "Pájaros", Icon: BirdMotif },
   { label: "Flores", Icon: WildflowerMotif },
-  { label: "Caballos", Icon: HorseMotif },
+  { label: "Ilustración", Icon: FeatherMotif },
 ] as const;
 
 export default function HomePage() {
@@ -42,9 +47,14 @@ export default function HomePage() {
       {/* Hero inspirado en un cuaderno de campo de la estepa patagónica */}
       <section className="relative overflow-hidden">
         <div className="container-page relative py-20 text-center sm:py-28">
-          {/* Ramitas botánicas sutiles en los laterales */}
-          <BotanicalSprig className="pointer-events-none absolute -left-4 top-12 hidden w-28 -rotate-12 text-tertiary-400/50 lg:block xl:left-2" />
-          <BotanicalSprig className="pointer-events-none absolute -right-4 bottom-16 hidden w-28 rotate-12 -scale-x-100 text-accent-400/50 lg:block xl:right-2" />
+          {/* Ilustraciones botánicas y de fauna sutiles distribuidas en los márgenes */}
+          <BotanicalSprig className="pointer-events-none absolute -left-4 top-10 hidden w-28 -rotate-12 text-tertiary-400/50 lg:block xl:left-2" />
+          <FlyingBirdsMotif className="pointer-events-none absolute right-10 top-12 hidden w-24 text-primary-700/35 sm:block lg:right-20 xl:w-28" />
+          <MushroomMotif className="pointer-events-none absolute left-14 bottom-14 hidden w-12 -rotate-6 text-accent-500/45 lg:block xl:left-24" />
+          <SteppeGrassMotif className="pointer-events-none absolute left-28 bottom-10 hidden w-16 text-tertiary-500/40 xl:block" />
+          <FernFrondMotif className="pointer-events-none absolute -right-2 bottom-10 hidden w-20 rotate-12 text-tertiary-400/45 lg:block xl:right-6" />
+          <ChanterelleMotif className="pointer-events-none absolute right-24 bottom-14 hidden w-14 text-accent-500/40 xl:block" />
+          <BirdMotif className="pointer-events-none absolute left-20 top-16 hidden w-10 rotate-6 text-primary-600/35 md:block lg:left-28" />
 
           <span className="inline-flex items-center gap-2 rounded-full border border-tertiary-200 bg-surface/80 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-700 shadow-xs backdrop-blur-xs">
             <span className="size-1.5 rounded-full bg-accent-500" aria-hidden />
@@ -104,8 +114,12 @@ export default function HomePage() {
       {/* Destacado de temporada · Calendario 2027 */}
       <section
         id="calendario"
-        className="container-page scroll-mt-24 py-14 sm:py-16"
+        className="container-page relative scroll-mt-24 py-14 sm:py-16"
       >
+        {/* Detalles sutiles de cuaderno de campo */}
+        <SteppeFlowerSprig className="pointer-events-none absolute -right-2 top-8 hidden w-16 rotate-6 text-tertiary-400/45 lg:block xl:right-4" />
+        <FlyingBirdsMotif className="pointer-events-none absolute right-24 top-10 hidden w-20 text-accent-500/35 sm:block" />
+
         <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-600">
           Destacado de temporada
         </p>
@@ -113,7 +127,10 @@ export default function HomePage() {
           Calendario 2027
         </h2>
 
-        <div className="mt-8 grid items-center gap-8 rounded-[2rem] border border-tertiary-200/80 bg-tertiary-100/70 p-5 sm:gap-10 sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:p-12">
+        <div className="relative mt-8 grid items-center gap-8 overflow-hidden rounded-[2rem] border border-tertiary-200/80 bg-tertiary-100/70 p-5 sm:gap-10 sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:p-12">
+          <FeatherMotif className="pointer-events-none absolute right-6 top-6 hidden w-12 rotate-12 text-tertiary-500/35 sm:block" />
+          <BirdMotif className="pointer-events-none absolute bottom-4 right-8 hidden w-11 text-accent-500/35 lg:block" />
+
           <div className="relative flex flex-col items-center justify-center rounded-2xl bg-secondary-400/30 px-5 pb-6 pt-12 sm:px-8 sm:pb-8 sm:pt-14">
             <span className="absolute left-4 top-4 rounded-full bg-accent-500 px-3 py-1 text-[11px] font-semibold text-white shadow-xs">
               Edición 2027
@@ -218,8 +235,13 @@ export default function HomePage() {
       {/* Disponibles ahora · Láminas */}
       <section
         id="catalogo"
-        className="container-page scroll-mt-24 py-14 sm:py-16"
+        className="container-page relative scroll-mt-24 py-14 sm:py-16"
       >
+        {/* Motivos sutiles acompañando el encabezado del catálogo */}
+        <ChanterelleMotif className="pointer-events-none absolute right-10 top-10 hidden w-14 text-accent-500/40 sm:block lg:right-16" />
+        <WildflowerMotif className="pointer-events-none absolute right-28 top-14 hidden w-10 rotate-12 text-tertiary-500/40 md:block lg:right-36" />
+        <SteppeGrassMotif className="pointer-events-none absolute right-6 bottom-6 hidden w-16 text-tertiary-400/40 sm:block" />
+
         <div className="mb-2">
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-600">
             Disponibles ahora
@@ -243,8 +265,11 @@ export default function HomePage() {
       {/* A pedido · Dibujos por encargo */}
       <section
         id="encargos"
-        className="container-page scroll-mt-24 py-14 sm:py-16"
+        className="container-page relative scroll-mt-24 py-14 sm:py-16"
       >
+        <FernFrondMotif className="pointer-events-none absolute -left-2 bottom-12 hidden w-16 -rotate-12 text-tertiary-400/35 lg:block xl:-left-6" />
+        <FlyingBirdsMotif className="pointer-events-none absolute right-10 top-8 hidden w-20 text-primary-700/30 sm:block" />
+
         <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-600">
@@ -255,8 +280,8 @@ export default function HomePage() {
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
               Realizo ilustraciones originales hechas a mano en lápices de
-              colores y grafito sobre papel de calidad. Puede ser un ave, un
-              caballo, hongos, flora silvestre, tu mascota o un paisaje del sur.
+              colores y grafito sobre papel de calidad. Puede ser un ave,
+              hongos, flora silvestre, tu mascota o un paisaje del sur.
             </p>
             <p className="mt-3 max-w-md text-xs leading-relaxed text-tertiary-500">
               Completá el formulario para armar tu consulta y enviámela directo
@@ -266,8 +291,9 @@ export default function HomePage() {
             {/* Nota tipo cuaderno de campo */}
             <div className="mt-7 flex items-center gap-4 rounded-2xl border border-border/80 bg-surface/70 p-4 shadow-xs backdrop-blur-xs">
               <div className="flex shrink-0 -space-x-2 text-accent-600/85">
-                <HorseMotif className="size-8" />
+                <BirdMotif className="size-8" />
                 <MushroomMotif className="size-8 text-tertiary-600/85" />
+                <FeatherMotif className="size-7 text-primary-700/75" />
               </div>
               <p className="font-display text-sm italic leading-snug text-primary-800">
                 &ldquo;Cada trazo nace observando el silencio y los detalles de
@@ -290,16 +316,16 @@ async function CatalogSection() {
 
 function CatalogSkeleton() {
   return (
-    <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {Array.from({ length: 6 }).map((_, index) => (
+    <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {Array.from({ length: 8 }).map((_, index) => (
         <div
           key={index}
           className="overflow-hidden rounded-2xl border border-border/80 bg-surface"
         >
-          <div className="aspect-[4/3] animate-pulse bg-secondary-100" />
-          <div className="space-y-3 p-5">
+          <div className="aspect-[3/4] animate-pulse bg-secondary-100" />
+          <div className="space-y-2.5 p-4">
             <div className="h-3 w-16 animate-pulse rounded bg-secondary-200" />
-            <div className="h-5 w-2/3 animate-pulse rounded bg-secondary-200" />
+            <div className="h-4 w-2/3 animate-pulse rounded bg-secondary-200" />
             <div className="h-3 w-4/5 animate-pulse rounded bg-secondary-100" />
           </div>
         </div>

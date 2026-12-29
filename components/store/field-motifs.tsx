@@ -15,7 +15,6 @@ export function PatagonianHorizon({ className = "", ...props }: MotifProps) {
       className={className}
       {...props}
     >
-      {/* Silueta suave de meseta y cerros lejanos */}
       <path
         d="M0 86C95 82 155 62 248 64C340 66 402 40 510 44C605 48 665 72 762 68C852 64 932 34 1030 42C1110 48 1158 66 1200 62"
         stroke="currentColor"
@@ -23,7 +22,6 @@ export function PatagonianHorizon({ className = "", ...props }: MotifProps) {
         strokeLinecap="round"
         className="opacity-35"
       />
-      {/* Segunda línea de estepa más cercana */}
       <path
         d="M0 98C135 90 250 96 390 88C540 80 650 92 810 86C965 80 1085 90 1200 84"
         stroke="currentColor"
@@ -31,7 +29,6 @@ export function PatagonianHorizon({ className = "", ...props }: MotifProps) {
         strokeLinecap="round"
         className="opacity-55"
       />
-      {/* Matas delicadas de coirón patagónico */}
       <g stroke="currentColor" strokeWidth="1" strokeLinecap="round" className="opacity-45">
         <path d="M128 96c-4-10-10-16-14-20m14 20c-1-12 0-19 2-24m-2 24c6-9 11-14 17-18" />
         <path d="M362 90c-3-8-7-13-11-16m11 16c0-10 1-16 3-20m-3 20c5-7 10-11 14-14" />
@@ -70,6 +67,37 @@ export function MushroomMotif({ className = "", ...props }: MotifProps) {
 }
 
 /**
+ * Grupo de honguitos finos altos (tipo rebozuelo / hongo de estepa y bosque).
+ */
+export function ChanterelleMotif({ className = "", ...props }: MotifProps) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={className}
+      {...props}
+    >
+      {/* Hongo alto */}
+      <path d="M15 24c4-4 13-5 19-2 3 1.5 4.5 3.5 3 5-5 1.8-10 3-12 7-.8 6-1 12-1 18" />
+      <path d="M15 24c2.8 3.2 4.5 6 5 10.5.3 5.5-.2 11.5-.8 17.5" />
+      <path d="M18 26.5c4.5 1.2 10.5 1 16.5-.5" className="opacity-55" />
+      {/* Honguito pequeño derecho */}
+      <path d="M36 37c2.5-3 9-3.5 12.5-1 1.6 1.2 2 2.6.8 3.8-3.2 1-5.8 2.2-6.8 5-.4 2.5-.6 5-.6 7.2" />
+      <path d="M36 37c1.6 2 2.6 4 2.8 6.8.1 2.8-.1 5.5-.3 8.2" />
+      {/* Brote pequeño */}
+      <path d="M46 52c0-3 .2-5.5.8-7.5M43 44.5c2.2-1.8 5.2-1.8 7 0" className="opacity-70" />
+      {/* Base de pasto */}
+      <path d="M12 53c12-.8 28-.8 42 0" className="opacity-45" />
+    </svg>
+  );
+}
+
+/**
  * Pequeña ave de campo posada sobre una rama fina.
  */
 export function BirdMotif({ className = "", ...props }: MotifProps) {
@@ -90,6 +118,33 @@ export function BirdMotif({ className = "", ...props }: MotifProps) {
       <path d="M22 28c3.5-4.5 7.5-5 10.5-3-2 4.5-6 7.2-10.5 6.8" />
       <circle cx="33.5" cy="21.5" r="0.9" fill="currentColor" stroke="none" />
       <path d="M15.2 35.8 9 39.5" />
+    </svg>
+  );
+}
+
+/**
+ * Siluetas sutiles de pájaros en vuelo sobre el viento patagónico.
+ */
+export function FlyingBirdsMotif({ className = "", ...props }: MotifProps) {
+  return (
+    <svg
+      viewBox="0 0 110 54"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={className}
+      {...props}
+    >
+      {/* Ave principal */}
+      <path d="M16 28c9-10 18-11 26-2 7-10 17-10 27-1" />
+      <path d="M35 24c3 2.5 5 3.5 8 3.5" className="opacity-55" />
+      {/* Ave más lejana arriba a la derecha */}
+      <path d="M68 15c6-6 12-7 17-1 5-6 11-6 17-1" className="opacity-70" />
+      {/* Ave pequeña abajo */}
+      <path d="M44 43c4-4 8-4.5 12-1 3.5-4 7.5-4 11-.5" className="opacity-55" />
     </svg>
   );
 }
@@ -124,31 +179,113 @@ export function WildflowerMotif({ className = "", ...props }: MotifProps) {
 }
 
 /**
- * Perfil minimalista de cabeza de caballo criollo en trazo fino.
+ * Pluma delicada de ave en trazo fino (guiño a los pájaros y al dibujo).
  */
-export function HorseMotif({ className = "", ...props }: MotifProps) {
+export function FeatherMotif({ className = "", ...props }: MotifProps) {
   return (
     <svg
       viewBox="0 0 48 48"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.25"
+      strokeWidth="1.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
       className={className}
       {...props}
     >
-      <path d="M13 40c1-7 4-13 6-18 1.2-3 3.2-6 5.8-8.2l1.2-5.2c.2-.9 1.4-1.1 1.9-.3l1.8 3.2c1.2.1 2.4.6 3.3 1.4l5.8 7.5c1.4 1.8.8 4.4-1.2 5.4l-2.6 1.2c-1.5.7-3.2.4-4.4-.6l-2.8-2.4c-1.2 2.8-1.4 5.8-.5 9.2l1.4 6.8" />
-      <path d="M20.5 19.5c-2.5 1-4.5 3.2-5.8 6m4.2-2.5c-2 1.2-3.5 3.4-4.5 5.8" className="opacity-60" />
-      <circle cx="30" cy="17.5" r="0.85" fill="currentColor" stroke="none" />
-      <path d="M35.5 23.2c.3.5.3 1.1 0 1.6" />
+      <path d="M12 40C18 28 28 16 39 8" />
+      <path d="M16 33c-2-7 1-14 8-19 5-4 10-5 15-6-1 6-3 12-8 17-5 5-10 7-15 8Z" />
+      <path d="M21 25l6 1m-2-7 5 1m1-7 4 .8" className="opacity-55" />
     </svg>
   );
 }
 
 /**
- * Ramita botánica fina para flanquear el hero en pantallas grandes.
+ * Hoja de helecho del bosque patagónico.
+ */
+export function FernFrondMotif({ className = "", ...props }: MotifProps) {
+  return (
+    <svg
+      viewBox="0 0 80 120"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.15"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={className}
+      {...props}
+    >
+      <path d="M18 112C28 76 42 42 64 12" />
+      <path d="M25 92c-9-1-13-6-14-12 7 1 12 5 14 12Zm0 0c9 0 15-4 18-10-8 0-14 4-18 10Z" />
+      <path d="M32 72c-8-1-12-5-13-11 6 1 11 4 13 11Zm0 0c8 0 14-4 17-9-7 0-13 3-17 9Z" />
+      <path d="M40 53c-7-1-10-4-11-9 5 1 9 4 11 9Zm0 0c7 0 12-3 14-8-6 0-11 3-14 8Z" />
+      <path d="M48 35c-5-1-8-3-9-7 4 1 7 3 9 7Zm0 0c5 0 9-2 11-6-5 0-8 2-11 6Z" />
+    </svg>
+  );
+}
+
+/**
+ * Flor silvestre / vara alta de estepa con pimpollos.
+ */
+export function SteppeFlowerSprig({ className = "", ...props }: MotifProps) {
+  return (
+    <svg
+      viewBox="0 0 72 130"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.15"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={className}
+      {...props}
+    >
+      <path d="M36 122C34 86 35 56 38 22" />
+      <path d="M35 84c-8-6-14-14-16-24" />
+      <path d="M35 66c9-6 15-14 18-24" />
+      {/* Flor principal */}
+      <circle cx="38" cy="18" r="2.2" />
+      <path d="M38 15c-2-5 2-8 4-5.5 1.4 1.8-.4 5-3 6.2M38 15c2-5-2-8-4-5.5-1.4 1.8.4 5 3 6.2" />
+      <path d="M41 18c5-2 7 2.5 5 4.6-1.6 1.5-4.8-.3-5.8-3M35 18c-5-2-7 2.5-5 4.6 1.6 1.5 4.8-.3 5.8-3" />
+      {/* Pimpollos */}
+      <circle cx="19" cy="58" r="3" />
+      <circle cx="53" cy="40" r="3" />
+      {/* Hojas basales finas */}
+      <path d="M35 104c-8-4-14-11-16-20 8 2 14 9 16 20Z" className="opacity-70" />
+      <path d="M36 98c8-4 14-11 16-20-8 2-14 9-16 20Z" className="opacity-70" />
+    </svg>
+  );
+}
+
+/**
+ * Mata delicada de coirón patagónico.
+ */
+export function SteppeGrassMotif({ className = "", ...props }: MotifProps) {
+  return (
+    <svg
+      viewBox="0 0 80 44"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.15"
+      strokeLinecap="round"
+      aria-hidden
+      className={className}
+      {...props}
+    >
+      <path d="M40 40c-6-12-14-20-24-26" />
+      <path d="M40 40c-3-16-6-26-8-32" />
+      <path d="M40 40c0-17 1-28 2-34" />
+      <path d="M40 40c4-15 9-25 14-31" />
+      <path d="M40 40c9-12 18-19 26-24" />
+      <path d="M18 40h44" className="opacity-45" />
+    </svg>
+  );
+}
+
+/**
+ * Ramita botánica fina para flanquear secciones editoriales.
  */
 export function BotanicalSprig({ className = "", ...props }: MotifProps) {
   return (
@@ -184,7 +321,7 @@ export function BotanicalDivider({
   motif = "flower",
   className = "",
 }: {
-  motif?: "flower" | "mushroom" | "bird" | "horse";
+  motif?: "flower" | "mushroom" | "bird" | "feather";
   className?: string;
 }) {
   const Icon =
@@ -192,8 +329,8 @@ export function BotanicalDivider({
       ? MushroomMotif
       : motif === "bird"
         ? BirdMotif
-        : motif === "horse"
-          ? HorseMotif
+        : motif === "feather"
+          ? FeatherMotif
           : WildflowerMotif;
 
   return (

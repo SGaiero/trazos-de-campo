@@ -1,5 +1,9 @@
 import Link from "next/link";
-import { WildflowerMotif } from "@/components/store/field-motifs";
+import {
+  BirdMotif,
+  MushroomMotif,
+  WildflowerMotif,
+} from "@/components/store/field-motifs";
 import { siteConfig } from "@/lib/config";
 
 function instagramUrl(handle: string) {
@@ -19,7 +23,11 @@ export function SiteFooter() {
     <footer id="contacto" className="mt-20 border-t border-border/80 bg-background/80">
       <div className="container-page flex flex-col gap-5 py-9 text-xs text-tertiary-600 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <WildflowerMotif className="mt-0.5 size-8 shrink-0 text-accent-500/75" />
+          <div className="mt-0.5 flex shrink-0 -space-x-1.5 text-accent-500/75">
+            <WildflowerMotif className="size-7" />
+            <MushroomMotif className="size-7 text-tertiary-600/70" />
+            <BirdMotif className="size-7 text-primary-700/60" />
+          </div>
           <div>
             <p className="font-display text-sm font-medium text-primary-900">
               {siteConfig.name} — <span className="italic text-accent-600">Martina Haneck</span>
