@@ -61,8 +61,8 @@ export function CatalogExplorer({ items }: { items: CatalogItem[] }) {
               className={cn(
                 "inline-flex h-8 items-center gap-1.5 rounded-full border px-4 text-xs font-medium transition-colors",
                 filter === option.value
-                  ? "border-primary-900 bg-primary-900 text-secondary-50"
-                  : "border-transparent bg-transparent text-tertiary-600 hover:border-border hover:bg-surface hover:text-primary-900",
+                  ? "border-accent-500 bg-accent-500 text-white"
+                  : "border-transparent bg-transparent text-tertiary-600 hover:border-tertiary-200 hover:bg-tertiary-50 hover:text-tertiary-800",
               )}
             >
               {option.label}

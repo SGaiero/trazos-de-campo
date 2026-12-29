@@ -38,13 +38,13 @@ export function CommissionForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-border bg-surface p-6 shadow-soft sm:p-8"
+      className="rounded-3xl border border-accent-200/80 bg-surface p-6 shadow-soft sm:p-8"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label
             htmlFor="commission-name"
-            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-widest text-tertiary-500"
+            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-widest text-tertiary-600"
           >
             Nombre
           </label>
@@ -62,7 +62,7 @@ export function CommissionForm() {
         <div>
           <label
             htmlFor="commission-size"
-            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-widest text-tertiary-500"
+            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-widest text-tertiary-600"
           >
             Tamaño / formato
           </label>
@@ -84,7 +84,7 @@ export function CommissionForm() {
       <div className="mt-4">
         <label
           htmlFor="commission-subject"
-          className="mb-1.5 block text-[11px] font-semibold uppercase tracking-widest text-tertiary-500"
+          className="mb-1.5 block text-[11px] font-semibold uppercase tracking-widest text-tertiary-600"
         >
           Qué te gustaría ilustrar
         </label>
@@ -102,7 +102,7 @@ export function CommissionForm() {
       <div className="mt-4">
         <label
           htmlFor="commission-notes"
-          className="mb-1.5 block text-[11px] font-semibold uppercase tracking-widest text-tertiary-500"
+          className="mb-1.5 block text-[11px] font-semibold uppercase tracking-widest text-tertiary-600"
         >
           Comentarios adicionales
         </label>
@@ -118,7 +118,7 @@ export function CommissionForm() {
 
       <button
         type="submit"
-        className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary-900 px-6 text-sm font-medium text-secondary-50 transition-colors hover:bg-primary-800"
+        className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-accent-500 px-6 text-sm font-medium text-white transition-colors hover:bg-accent-600"
       >
         Consultar por WhatsApp
         <MessageCircle className="size-4" aria-hidden />

@@ -112,7 +112,7 @@ export function ProductCard({ item }: { item: CatalogItem }) {
         </div>
 
         <div className="flex flex-1 flex-col p-4">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-tertiary-500">
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-accent-600">
             {kickerLabel}
           </p>
 

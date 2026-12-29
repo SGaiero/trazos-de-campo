@@ -59,8 +59,16 @@ export async function resolveProductImages(
     };
   }
 
+  const resolveMimeType = (file: File) => {
+    if (ALLOWED_MIME_SET.has(file.type)) return file.type;
+    if (/\.jpe?g$/i.test(file.name)) return "image/jpeg";
+    if (/\.png$/i.test(file.name)) return "image/png";
+    if (/\.webp$/i.test(file.name)) return "image/webp";
+    return null;
+  };
+
   for (const file of fileEntries) {
-    if (!ALLOWED_MIME_SET.has(file.type)) {
+    if (!resolveMimeType(file)) {
       return {
         ok: false,
         error: "Formato de imagen no válido. Usá JPG, PNG o WebP.",
@@ -82,22 +90,30 @@ export async function resolveProductImages(
       const file = fileEntries[fileCursor++];
       if (!file) continue;
 
+      const contentType = resolveMimeType(file) ?? "image/jpeg";
       const filePath = createProductImagePath();
       const arrayBuffer = await file.arrayBuffer();
 
       const { error: uploadError } = await supabase.storage
         .from(PRODUCT_IMAGE_BUCKET)
         .upload(filePath, arrayBuffer, {
-          contentType: file.type,
+          contentType,
           cacheControl: "31536000",
           upsert: false,
         });
 
       if (uploadError) {
         logServerError("saveProductAction/imageUpload", uploadError);
+        const msg = uploadError.message?.toLowerCase() ?? "";
+        const isPermission =
+          msg.includes("row-level security") ||
+          msg.includes("not authorized") ||
+          msg.includes("permission");
         return {
           ok: false,
-          error: "No pudimos subir una de las imágenes. Intentá de nuevo.",
+          error: isPermission
+            ? "Tu usuario no tiene permisos para subir imágenes en Supabase Storage."
+            : "No pudimos subir una de las imágenes. Intentá de nuevo.",
         };
       }
 

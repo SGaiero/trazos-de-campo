@@ -14,7 +14,6 @@ import { buttonStyles } from "@/components/ui/button";
 import {
   PRODUCT_IMAGE_MAX_BYTES,
   PRODUCT_IMAGE_MAX_COUNT,
-  PRODUCT_IMAGE_MIME_TYPES,
   PRODUCT_IMAGE_MIN,
 } from "@/lib/storage/product-images";
 
@@ -32,61 +31,138 @@ function makeLocalId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 }
 
+const RAW_IMAGE_MAX_BYTES = 20 * 1024 * 1024;
+const VALID_IMAGE_EXT = /\.(jpe?g|png|webp|heic|heif|avif|gif|bmp)$/i;
+
+function isSupportedImageFile(file: File) {
+  if (file.type && file.type.startsWith("image/")) return true;
+  if (!file.type && VALID_IMAGE_EXT.test(file.name)) return true;
+  return VALID_IMAGE_EXT.test(file.name);
+}
+
+/**
+ * Carga una imagen con `createImageBitmap` y, si el navegador móvil no lo soporta
+ * (p. ej. algunos Safari/iOS con HEIC o perfiles de color raros), usa `<img>` como respaldo.
+ */
+async function loadDrawableImage(
+  file: File,
+): Promise<{
+  source: ImageBitmap | HTMLImageElement;
+  width: number;
+  height: number;
+  cleanup: () => void;
+}> {
+  if (typeof createImageBitmap === "function") {
+    try {
+      const bitmap = await createImageBitmap(file);
+      return {
+        source: bitmap,
+        width: bitmap.width,
+        height: bitmap.height,
+        cleanup: () => bitmap.close(),
+      };
+    } catch {
+      // Fallback a HTMLImageElement abajo.
+    }
+  }
+
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new window.Image();
+      el.onload = () => resolve(el);
+      el.onerror = () =>
+        reject(
+          new Error(
+            `No se pudo abrir "${file.name}". Si es una foto .HEIC de iPhone, probá guardarla o compartirla como JPG.`,
+          ),
+        );
+      el.src = objectUrl;
+    });
+
+    return {
+      source: img,
+      width: img.naturalWidth || img.width,
+      height: img.naturalHeight || img.height,
+      cleanup: () => URL.revokeObjectURL(objectUrl),
+    };
+  } catch (err) {
+    URL.revokeObjectURL(objectUrl);
+    throw err;
+  }
+}
+
+function canvasToJpegBlob(canvas: HTMLCanvasElement, quality: number) {
+  return new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, "image/jpeg", quality),
+  );
+}
+
 /**
  * Conserva la proporción original completa de la obra (sin recortarla).
- * Solo reduce el tamaño si supera los 1600 px en su lado más largo.
+ * Reduce el tamaño si supera los 1600 px en su lado más largo y comprime a JPEG
+ * para que funcione bien incluso con fotos pesadas del celular.
  */
 async function normalizeProductImage(
   file: File,
 ): Promise<{ file: File; warning: string | null }> {
-  const bitmap = await createImageBitmap(file);
+  const loaded = await loadDrawableImage(file);
 
-  let warning: string | null = null;
-  if (
-    bitmap.width < PRODUCT_IMAGE_MIN.width ||
-    bitmap.height < PRODUCT_IMAGE_MIN.height
-  ) {
-    warning = `Alguna foto es menor a ${PRODUCT_IMAGE_MIN.width}×${PRODUCT_IMAGE_MIN.height} px y podría verse menos nítida.`;
+  try {
+    let warning: string | null = null;
+    if (
+      loaded.width < PRODUCT_IMAGE_MIN.width ||
+      loaded.height < PRODUCT_IMAGE_MIN.height
+    ) {
+      warning = `Alguna foto es menor a ${PRODUCT_IMAGE_MIN.width}×${PRODUCT_IMAGE_MIN.height} px y podría verse menos nítida.`;
+    }
+
+    const maxSide = 1600;
+    const scale = Math.min(1, maxSide / Math.max(loaded.width, loaded.height));
+    const outWidth = Math.max(1, Math.round(loaded.width * scale));
+    const outHeight = Math.max(1, Math.round(loaded.height * scale));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = outWidth;
+    canvas.height = outHeight;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("No se pudo procesar la imagen en el navegador.");
+    }
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, outWidth, outHeight);
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(loaded.source, 0, 0, outWidth, outHeight);
+
+    let blob = await canvasToJpegBlob(canvas, 0.86);
+    if (blob && blob.size > 900 * 1024) {
+      blob = (await canvasToJpegBlob(canvas, 0.74)) ?? blob;
+    }
+
+    if (!blob) {
+      throw new Error("Error al comprimir la imagen.");
+    }
+
+    if (blob.size > PRODUCT_IMAGE_MAX_BYTES) {
+      throw new Error(
+        `La imagen "${file.name}" sigue siendo demasiado pesada después de comprimirla. Probá con otra foto más liviana.`,
+      );
+    }
+
+    const baseName = file.name.replace(/\.[^.]+$/, "") || "obra";
+    const normalizedFile = new File([blob], `${baseName}-${makeLocalId()}.jpg`, {
+      type: "image/jpeg",
+      lastModified: Date.now(),
+    });
+
+    return { file: normalizedFile, warning };
+  } finally {
+    loaded.cleanup();
   }
-
-  const maxSide = 1600;
-  const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
-  const outWidth = Math.max(1, Math.round(bitmap.width * scale));
-  const outHeight = Math.max(1, Math.round(bitmap.height * scale));
-
-  const canvas = document.createElement("canvas");
-  canvas.width = outWidth;
-  canvas.height = outHeight;
-
-  const ctx = canvas.getContext("2d");
-  if (!ctx) {
-    bitmap.close();
-    throw new Error("No se pudo procesar la imagen en el navegador.");
-  }
-
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fillRect(0, 0, outWidth, outHeight);
-
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(bitmap, 0, 0, outWidth, outHeight);
-  bitmap.close();
-
-  const blob = await new Promise<Blob | null>((resolve) =>
-    canvas.toBlob(resolve, "image/jpeg", 0.92),
-  );
-
-  if (!blob) {
-    throw new Error("Error al comprimir la imagen.");
-  }
-
-  const baseName = file.name.replace(/\.[^.]+$/, "") || "obra";
-  const normalizedFile = new File([blob], `${baseName}-${makeLocalId()}.jpg`, {
-    type: "image/jpeg",
-    lastModified: Date.now(),
-  });
-
-  return { file: normalizedFile, warning };
 }
 
 export function ProductImageInput({
@@ -157,15 +233,16 @@ export function ProductImageInput({
       );
     }
 
-    const allowed = PRODUCT_IMAGE_MIME_TYPES as readonly string[];
     for (const rawFile of filesToProcess) {
-      if (!allowed.includes(rawFile.type)) {
-        setError("Formato no válido. Usá fotos en JPG, PNG o WebP.");
+      if (!isSupportedImageFile(rawFile)) {
+        setError(
+          `El archivo "${rawFile.name}" no es una imagen válida. Probá con JPG, PNG, WebP o HEIC.`,
+        );
         return;
       }
-      if (rawFile.size > PRODUCT_IMAGE_MAX_BYTES) {
+      if (rawFile.size > RAW_IMAGE_MAX_BYTES) {
         setError(
-          `La imagen "${rawFile.name}" supera los 6 MB. Elegí un archivo más liviano.`,
+          `La imagen "${rawFile.name}" supera los 20 MB. Elegí un archivo más liviano.`,
         );
         return;
       }
@@ -242,7 +319,7 @@ export function ProductImageInput({
         ref={pickerInputRef}
         type="file"
         multiple
-        accept={PRODUCT_IMAGE_MIME_TYPES.join(",")}
+        accept="image/*"
         onChange={handleSelectFiles}
         className="sr-only"
       />
@@ -282,7 +359,7 @@ export function ProductImageInput({
             Tocá para subir fotos del producto
           </span>
           <span className="text-xs text-tertiary-500">
-            JPG, PNG o WebP hasta 6 MB · Conserva la proporción original completa (sin recorte)
+            JPG, PNG, WebP o HEIC hasta 20 MB · Se optimizan solas sin recortar
           </span>
         </button>
       ) : (

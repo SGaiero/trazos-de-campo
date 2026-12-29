@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
     serverActions: {
-      bodySizeLimit: "6mb",
+      bodySizeLimit: "12mb",
     },
   },
   cacheComponents: true,
