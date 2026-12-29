@@ -6,11 +6,10 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { cn } from "@/lib/utils/cn";
 import type { CatalogItem } from "@/lib/types/domain";
 
-type Filter = "all" | "original" | "print" | "combo";
+type Filter = "all" | "print" | "combo";
 
 const FILTERS: { value: Filter; label: string }[] = [
   { value: "all", label: "Todas" },
-  { value: "original", label: "Originales" },
   { value: "print", label: "Láminas" },
   { value: "combo", label: "Sets" },
 ];
@@ -21,20 +20,13 @@ export function CatalogExplorer({ items }: { items: CatalogItem[] }) {
   const visible = useMemo(() => {
     if (filter === "all") return items;
     if (filter === "combo") return items.filter((item) => item.kind === "combo");
-    return items.filter(
-      (item) => item.kind !== "combo" && item.artworkType === filter,
-    );
+    return items.filter((item) => item.kind !== "combo");
   }, [items, filter]);
 
   const counts = useMemo(
     () => ({
       all: items.length,
-      original: items.filter(
-        (item) => item.kind !== "combo" && item.artworkType === "original",
-      ).length,
-      print: items.filter(
-        (item) => item.kind !== "combo" && item.artworkType === "print",
-      ).length,
+      print: items.filter((item) => item.kind !== "combo").length,
       combo: items.filter((item) => item.kind === "combo").length,
     }),
     [items],
@@ -44,7 +36,7 @@ export function CatalogExplorer({ items }: { items: CatalogItem[] }) {
     return (
       <EmptyState
         title="El catálogo está tomando forma"
-        description="Muy pronto vas a poder reservar láminas y obras originales. Si sos la administradora, cargá tus dibujos desde el panel."
+        description="Muy pronto vas a poder reservar láminas. Si sos la administradora, cargá tus dibujos desde el panel."
       />
     );
   }

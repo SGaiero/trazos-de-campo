@@ -24,7 +24,7 @@ export default function AdminProductsPage() {
       <AdminPageHeader
         eyebrow="Catálogo"
         title="Obras y láminas"
-        description="Gestioná dibujos originales, láminas y sets combinados, con su stock, precios, costos, técnica y medidas."
+        description="Gestioná láminas y sets combinados, con su stock, precios, costos, técnica y medidas."
         actions={
           <Link href="/admin/products/new" className={buttonStyles("primary", "md")}>
             <Plus className="size-4" aria-hidden />
@@ -102,7 +102,7 @@ async function ProductsContent() {
         <EmptyState
           className="mt-6"
           title="Todavía no hay obras cargadas"
-          description="Empezá cargando una lámina o un dibujo original. Después podés agruparlos en sets sin duplicar stock."
+          description="Empezá cargando una lámina. Después podés agruparlas en sets sin duplicar stock."
           action={
             <Link href="/admin/products/new" className={buttonStyles("primary", "md")}>
               <Plus className="size-4" aria-hidden />

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 
 const FIELD_PILLARS = [
   { label: "Hongos", Icon: MushroomMotif },
-  { label: "Pájaros", Icon: BirdMotif },
+  { label: "Aves", Icon: BirdMotif },
   { label: "Flores", Icon: WildflowerMotif },
   { label: "Ilustración", Icon: FeatherMotif },
 ] as const;
@@ -47,14 +47,14 @@ export default function HomePage() {
       {/* Hero inspirado en un cuaderno de campo de la estepa patagónica */}
       <section className="relative overflow-hidden">
         <div className="container-page relative py-20 text-center sm:py-28">
-          {/* Ilustraciones botánicas y de fauna sutiles distribuidas en los márgenes */}
-          <BotanicalSprig className="pointer-events-none absolute -left-4 top-10 hidden w-28 -rotate-12 text-tertiary-400/50 lg:block xl:left-2" />
-          <FlyingBirdsMotif className="pointer-events-none absolute right-10 top-12 hidden w-24 text-primary-700/35 sm:block lg:right-20 xl:w-28" />
-          <MushroomMotif className="pointer-events-none absolute left-14 bottom-14 hidden w-12 -rotate-6 text-accent-500/45 lg:block xl:left-24" />
-          <SteppeGrassMotif className="pointer-events-none absolute left-28 bottom-10 hidden w-16 text-tertiary-500/40 xl:block" />
-          <FernFrondMotif className="pointer-events-none absolute -right-2 bottom-10 hidden w-20 rotate-12 text-tertiary-400/45 lg:block xl:right-6" />
-          <ChanterelleMotif className="pointer-events-none absolute right-24 bottom-14 hidden w-14 text-accent-500/40 xl:block" />
-          <BirdMotif className="pointer-events-none absolute left-20 top-16 hidden w-10 rotate-6 text-primary-600/35 md:block lg:left-28" />
+          {/* Ilustraciones botánicas y de fauna sutiles visibles tanto en celu como en compu */}
+          <BotanicalSprig className="pointer-events-none absolute -left-3 top-8 w-16 -rotate-12 text-tertiary-400/50 sm:w-20 lg:-left-4 lg:top-10 lg:w-28 xl:left-2" />
+          <FlyingBirdsMotif className="pointer-events-none absolute right-2 top-6 w-16 text-primary-700/35 sm:right-10 sm:top-12 sm:w-24 lg:right-20 xl:w-28" />
+          <MushroomMotif className="pointer-events-none absolute bottom-10 left-3 w-9 -rotate-6 text-accent-500/45 sm:bottom-12 sm:w-10 lg:bottom-14 lg:left-14 lg:w-12 xl:left-24" />
+          <SteppeGrassMotif className="pointer-events-none absolute bottom-6 right-12 w-12 text-tertiary-500/40 sm:bottom-10 sm:left-28 sm:right-auto sm:w-14 xl:w-16" />
+          <FernFrondMotif className="pointer-events-none absolute -right-2 bottom-8 w-12 rotate-12 text-tertiary-400/45 sm:w-16 lg:-right-2 lg:bottom-10 lg:w-20 xl:right-6" />
+          <ChanterelleMotif className="pointer-events-none absolute bottom-14 right-24 hidden w-14 text-accent-500/40 xl:block" />
+          <BirdMotif className="pointer-events-none absolute left-10 top-6 w-7 rotate-6 text-primary-600/35 sm:left-20 sm:top-14 sm:w-9 md:top-16 md:w-10 lg:left-28" />
 
           <span className="inline-flex items-center gap-2 rounded-full border border-tertiary-200 bg-surface/80 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-700 shadow-xs backdrop-blur-xs">
             <span className="size-1.5 rounded-full bg-accent-500" aria-hidden />
@@ -117,8 +117,8 @@ export default function HomePage() {
         className="container-page relative scroll-mt-24 py-14 sm:py-16"
       >
         {/* Detalles sutiles de cuaderno de campo */}
-        <SteppeFlowerSprig className="pointer-events-none absolute -right-2 top-8 hidden w-16 rotate-6 text-tertiary-400/45 lg:block xl:right-4" />
-        <FlyingBirdsMotif className="pointer-events-none absolute right-24 top-10 hidden w-20 text-accent-500/35 sm:block" />
+        <SteppeFlowerSprig className="pointer-events-none absolute -right-1 top-4 w-11 rotate-6 text-tertiary-400/45 sm:w-14 lg:-right-2 lg:top-8 lg:w-16 xl:right-4" />
+        <FlyingBirdsMotif className="pointer-events-none absolute right-10 top-6 w-14 text-accent-500/35 sm:right-24 sm:top-10 sm:w-20" />
 
         <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-tertiary-600">
           Destacado de temporada
@@ -128,8 +128,8 @@ export default function HomePage() {
         </h2>
 
         <div className="relative mt-8 grid items-center gap-8 overflow-hidden rounded-[2rem] border border-tertiary-200/80 bg-tertiary-100/70 p-5 sm:gap-10 sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:p-12">
-          <FeatherMotif className="pointer-events-none absolute right-6 top-6 hidden w-12 rotate-12 text-tertiary-500/35 sm:block" />
-          <BirdMotif className="pointer-events-none absolute bottom-4 right-8 hidden w-11 text-accent-500/35 lg:block" />
+          <FeatherMotif className="pointer-events-none absolute right-4 top-4 w-9 rotate-12 text-tertiary-500/35 sm:right-6 sm:top-6 sm:w-12" />
+          <BirdMotif className="pointer-events-none absolute bottom-3 right-4 w-9 text-accent-500/35 sm:bottom-4 sm:right-8 sm:w-11" />
 
           <div className="relative flex flex-col items-center justify-center rounded-2xl bg-secondary-400/30 px-5 pb-6 pt-12 sm:px-8 sm:pb-8 sm:pt-14">
             <span className="absolute left-4 top-4 rounded-full bg-accent-500 px-3 py-1 text-[11px] font-semibold text-white shadow-xs">
@@ -173,8 +173,7 @@ export default function HomePage() {
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-primary-800/80">
               Un único calendario ilustrado con temáticas de la naturaleza,
               orientado a las especies de la Patagonia. Cada mes acompaña tus
-              días con una ilustración original hecha a mano con lápices de
-              colores.
+              días con una ilustración hecha a mano con lápices de colores.
             </p>
 
             <ul className="mt-5 space-y-2.5 text-xs text-primary-800 sm:text-sm">
@@ -238,9 +237,9 @@ export default function HomePage() {
         className="container-page relative scroll-mt-24 py-14 sm:py-16"
       >
         {/* Motivos sutiles acompañando el encabezado del catálogo */}
-        <ChanterelleMotif className="pointer-events-none absolute right-10 top-10 hidden w-14 text-accent-500/40 sm:block lg:right-16" />
-        <WildflowerMotif className="pointer-events-none absolute right-28 top-14 hidden w-10 rotate-12 text-tertiary-500/40 md:block lg:right-36" />
-        <SteppeGrassMotif className="pointer-events-none absolute right-6 bottom-6 hidden w-16 text-tertiary-400/40 sm:block" />
+        <ChanterelleMotif className="pointer-events-none absolute right-3 top-10 w-10 text-accent-500/40 sm:right-10 sm:w-14 lg:right-16" />
+        <WildflowerMotif className="pointer-events-none absolute right-14 top-12 w-8 rotate-12 text-tertiary-500/40 sm:right-28 sm:top-14 sm:w-10 lg:right-36" />
+        <SteppeGrassMotif className="pointer-events-none absolute bottom-4 right-4 w-12 text-tertiary-400/40 sm:bottom-6 sm:right-6 sm:w-16" />
 
         <div className="mb-2">
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-600">
@@ -250,8 +249,8 @@ export default function HomePage() {
             Láminas
           </h2>
           <p className="mt-2 max-w-xl text-sm text-muted">
-            Reproducciones y originales inspirados en la flora, fauna y hongos
-            del sur, listos para enmarcar.
+            Láminas ilustradas a mano inspiradas en la flora, fauna y hongos del
+            sur, listas para enmarcar.
           </p>
         </div>
 
@@ -267,8 +266,8 @@ export default function HomePage() {
         id="encargos"
         className="container-page relative scroll-mt-24 py-14 sm:py-16"
       >
-        <FernFrondMotif className="pointer-events-none absolute -left-2 bottom-12 hidden w-16 -rotate-12 text-tertiary-400/35 lg:block xl:-left-6" />
-        <FlyingBirdsMotif className="pointer-events-none absolute right-10 top-8 hidden w-20 text-primary-700/30 sm:block" />
+        <FernFrondMotif className="pointer-events-none absolute -left-2 bottom-2 w-12 -rotate-12 text-tertiary-400/35 sm:w-14 lg:bottom-12 lg:w-16 xl:-left-6" />
+        <FlyingBirdsMotif className="pointer-events-none absolute right-3 top-6 w-14 text-primary-700/30 sm:right-10 sm:top-8 sm:w-20" />
 
         <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <div>
@@ -279,9 +278,9 @@ export default function HomePage() {
               Dibujos por encargo
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
-              Realizo ilustraciones originales hechas a mano en lápices de
-              colores y grafito sobre papel de calidad. Puede ser un ave,
-              hongos, flora silvestre, tu mascota o un paisaje del sur.
+              Realizo ilustraciones hechas a mano en lápices de colores y
+              grafito sobre papel de calidad. Puede ser un ave, hongos, flora
+              silvestre, tu mascota o un paisaje del sur.
             </p>
             <p className="mt-3 max-w-md text-xs leading-relaxed text-tertiary-500">
               Completá el formulario para armar tu consulta y enviámela directo

@@ -17,7 +17,7 @@ export default function NewProductPage() {
       <AdminPageHeader
         eyebrow="Catálogo"
         title="Nueva obra"
-        description="Cargá un dibujo original, una lámina o un set combinado con obras existentes."
+        description="Cargá una lámina o un set combinado con obras existentes."
         actions={
           <Link href="/admin/products" className={buttonStyles("ghost", "md")}>
             <ArrowLeft className="size-4" aria-hidden />

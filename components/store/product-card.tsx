@@ -27,14 +27,7 @@ export function ProductCard({ item }: { item: CatalogItem }) {
   const canAdd = isReleased && !isOutOfStock;
   const hasImages = item.images.length > 0;
 
-  const kickerLabel =
-    item.kind === "combo"
-      ? "SET"
-      : item.artworkType === "original"
-        ? "ORIGINAL"
-        : item.artworkType === "print"
-          ? "LÁMINA"
-          : "OBRA";
+  const kickerLabel = item.kind === "combo" ? "SET" : "LÁMINA";
 
   const specsLine = [
     item.dimensions,

@@ -218,20 +218,9 @@ export function ProductForm({
               </div>
             </div>
 
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <div>
-                <Label htmlFor="artworkType">Formato</Label>
-                <select
-                  id="artworkType"
-                  name="artworkType"
-                  defaultValue={product?.artworkType ?? "print"}
-                  className="field-input"
-                >
-                  <option value="print">Lámina (print)</option>
-                  <option value="original">Original (pieza única)</option>
-                </select>
-              </div>
+            <input type="hidden" name="artworkType" value="print" />
 
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <div>
                 <Label htmlFor="dimensions">Medidas</Label>
                 <Input
@@ -340,7 +329,7 @@ export function ProductForm({
                     required
                   />
                   <p className="mt-1.5 text-xs text-muted">
-                    Usá 1 si es una obra original única.
+                    Usá 1 si hay una sola unidad disponible.
                   </p>
                 </div>
               ) : (
