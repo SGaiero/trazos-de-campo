@@ -5,11 +5,11 @@
  * JS config (loaded from `app/globals.css` with `@config`) because it gives us
  * one typed, scalable palette that can be changed in a single place.
  *
- * Naming convention (Alpine Patagonia palette):
- *   primary   -> deep slate (#4B5757) — brand, headings, primary buttons
- *   secondary -> mist / cloud (#A0B2B6 / #C9CECF) — soft cool surfaces, cards
- *   tertiary  -> steel blue (#829EAF) — supporting text, metadata, labels
- *   accent    -> bark brown (#8F7152) — warm earthy dots, rings, highlights
+ * Naming convention (3-color earth palette):
+ *   primary   -> Old Street  (#825F53) — headings, brand, primary buttons
+ *   secondary -> Cake Mix    (#D6C3B0) — warm sandy cream surfaces & borders
+ *   tertiary  -> Ode to Toad (#AEAD95) — muted sage-olive blocks, labels, CTAs
+ *   accent    -> Old Street  (#825F53) — highlights, badges, active filters, rings
  *   semantic  -> background, surface, foreground, muted, border, success,
  *                warning, danger, info
  *
@@ -24,94 +24,94 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Deep Slate (#4B5757)
+        // Old Street (#825F53)
         primary: {
-          50: "#F3F5F5",
-          100: "#E4E8E8",
-          200: "#CAD2D2",
-          300: "#A6B2B2",
-          400: "#7E8E8E",
-          500: "#637272",
-          600: "#4B5757",
-          700: "#414C4C",
-          800: "#374141",
-          900: "#2C3535",
-          950: "#1B2121",
+          50: "#F7F2F0",
+          100: "#EDE3DF",
+          200: "#DBC7BF",
+          300: "#C2A397",
+          400: "#A37E70",
+          500: "#825F53",
+          600: "#6F5046",
+          700: "#5C4138",
+          800: "#4A342D",
+          900: "#3A2923",
+          950: "#241915",
         },
-        // Cloud Gray / Mist (#C9CECF / #A0B2B6)
+        // Cake Mix (#D6C3B0)
         secondary: {
-          50: "#F7F9F9",
-          100: "#EEF1F2",
-          200: "#E1E6E8",
-          300: "#C9CECF",
-          400: "#B3BFC2",
-          500: "#A0B2B6",
-          600: "#82959A",
-          700: "#66777B",
-          800: "#4F5D61",
-          900: "#3B4649",
+          50: "#FBF8F4",
+          100: "#F5EEE6",
+          200: "#EBE0D3",
+          300: "#E0D1C0",
+          400: "#D6C3B0",
+          500: "#C2AB94",
+          600: "#A88F77",
+          700: "#87715D",
+          800: "#685647",
+          900: "#4D4035",
         },
-        // Steel Blue (#829EAF)
+        // Ode to Toad (#AEAD95)
         tertiary: {
-          50: "#F3F6F8",
-          100: "#E5ECF0",
-          200: "#CBD8DF",
-          300: "#A9BCC7",
-          400: "#829EAF",
-          500: "#668396",
-          600: "#506A7B",
-          700: "#405563",
-          800: "#334450",
-          900: "#27353E",
+          50: "#F6F6F2",
+          100: "#ECECE4",
+          200: "#DADAC9",
+          300: "#C4C4AF",
+          400: "#AEAD95",
+          500: "#8F8E75",
+          600: "#72715A",
+          700: "#5A5A46",
+          800: "#464637",
+          900: "#35352A",
         },
-        // Bark Brown (#8F7152)
+        // Accent -> Old Street (#825F53)
         accent: {
-          50: "#F7F4F0",
-          100: "#EDE5DC",
-          200: "#DBCBBA",
-          300: "#C4AB92",
-          400: "#AA8C6D",
-          500: "#8F7152",
-          600: "#775C41",
-          700: "#604A34",
-          800: "#4B3A29",
-          900: "#392C1F",
+          50: "#F8F3F1",
+          100: "#EEE3DF",
+          200: "#DDC7BF",
+          300: "#C4A396",
+          400: "#A47E70",
+          500: "#825F53",
+          600: "#6E4F44",
+          700: "#5A4037",
+          800: "#47322B",
+          900: "#362621",
         },
-        background: "#F4F6F7",
+        background: "#F7F2EC",
         surface: "#FFFFFF",
-        "surface-muted": "#E8ECEE",
-        foreground: "#2C3535",
-        muted: "#5A6C73",
-        border: "#D4DADF",
+        "surface-muted": "#EFE7DD",
+        foreground: "#3A2923",
+        muted: "#6E6D58",
+        border: "#E0D3C4",
         success: {
-          50: "#F2F6F4",
-          100: "#E0EBE6",
-          500: "#547A68",
-          600: "#426152",
-          700: "#334C40",
+          50: "#F4F5EE",
+          100: "#E6E8D8",
+          500: "#72715A",
+          600: "#5B5B47",
+          700: "#474737",
         },
         warning: {
-          50: "#F8F4EE",
-          100: "#EFE4D4",
-          500: "#A67C4E",
-          600: "#87633C",
-          700: "#6B4E2F",
+          50: "#FAF5EE",
+          100: "#F0E4D2",
+          500: "#A88454",
+          600: "#896A42",
+          700: "#6C5334",
         },
         danger: {
-          50: "#F8F1F0",
-          100: "#EFE0DD",
-          500: "#9E4E45",
-          600: "#813E37",
-          700: "#66312B",
+          50: "#F8F1EF",
+          100: "#EEDDD9",
+          500: "#9B5246",
+          600: "#7E4137",
+          700: "#64332B",
         },
         info: {
-          50: "#F2F6F8",
-          100: "#E1EBF0",
-          500: "#829EAF",
-          600: "#648194",
-          700: "#4E6676",
+          50: "#F5F5F0",
+          100: "#E7E7DC",
+          500: "#7B7A62",
+          600: "#62614E",
+          700: "#4C4C3D",
         },
-        ink: "#161B1B",
+        ink: "#211714",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
