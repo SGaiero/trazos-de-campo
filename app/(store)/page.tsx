@@ -279,7 +279,7 @@ export default function HomePage() {
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
               Realizo ilustraciones hechas a mano en lápices de colores y
               grafito sobre papel de calidad. Puede ser un ave, hongos, flora
-              silvestre, tu mascota o un paisaje del sur.
+              silvestre o tu mascota.
             </p>
             <p className="mt-3 max-w-md text-xs leading-relaxed text-tertiary-500">
               Completá el formulario para armar tu consulta y enviámela directo
@@ -294,13 +294,58 @@ export default function HomePage() {
                 <FeatherMotif className="size-7 text-primary-700/75" />
               </div>
               <p className="font-display text-sm italic leading-snug text-primary-800">
-                &ldquo;Cada trazo nace observando el silencio y los detalles de
+                &ldquo;Cada trazo nace observando el sonido y los detalles de
                 la estepa patagónica.&rdquo;
               </p>
             </div>
           </div>
 
           <CommissionForm />
+        </div>
+      </section>
+
+      <BotanicalDivider motif="feather" className="my-2" />
+
+      {/* Mini presentación de la artista */}
+      <section
+        id="sobre-martina"
+        className="container-page relative scroll-mt-24 py-14 sm:py-16"
+      >
+        <SteppeFlowerSprig className="pointer-events-none absolute -right-1 bottom-6 w-10 rotate-6 text-tertiary-400/40 sm:right-2 sm:w-14" />
+        <MushroomMotif className="pointer-events-none absolute left-2 top-8 w-8 -rotate-6 text-accent-500/40 sm:left-4 sm:w-11" />
+
+        <div className="mx-auto max-w-3xl rounded-[2rem] border border-border/80 bg-surface/75 p-6 shadow-xs backdrop-blur-xs sm:p-10">
+          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
+            <div
+              aria-hidden
+              className="flex size-20 shrink-0 items-center justify-center rounded-full border border-tertiary-200 bg-secondary-100/80 text-accent-600 sm:size-24"
+            >
+              <span className="font-display text-2xl italic tracking-tight text-primary-800 sm:text-3xl">
+                MH
+              </span>
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-600">
+                Sobre la artista
+              </p>
+              <h2 className="mt-1 font-display text-3xl font-normal text-primary-900 sm:text-4xl">
+                Martina Haneck
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+                enim ad minim veniam, quis nostrud exercitation ullamco laboris
+                nisi ut aliquip ex ea commodo consequat.
+              </p>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                Duis aute irure dolor in reprehenderit in voluptate velit esse
+                cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
+                cupidatat non proident, sunt in culpa qui officia deserunt
+                mollit anim id est laborum.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
     </>
