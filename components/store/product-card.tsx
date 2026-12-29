@@ -10,6 +10,7 @@ import {
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/store/cart-provider";
+import { FlyingBirdLoader } from "@/components/store/field-motifs";
 import { formatCents, formatDayKey } from "@/lib/utils/format";
 import type {
   CatalogItem,
@@ -332,8 +333,18 @@ function ArtworkLightbox({
   onAddToCart: () => void;
 }) {
   const [index, setIndex] = useState(initialIndex);
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const total = images.length;
   const current = images[index] ?? images[0];
+  const isLoaded = loadedUrl === current.url;
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoadedUrl(current.url);
+    }
+  }, [current.url]);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -377,13 +388,28 @@ function ArtworkLightbox({
           <X className="size-4" aria-hidden />
         </button>
 
-        {/* Imagen completa en proporción natural, sin zoom: rounded-[22px] enmascara las esquinas oscuras sin recortar el dibujo */}
-        <div className="relative flex items-center justify-center bg-neutral-100 p-4 sm:p-6">
-          <div className="overflow-hidden rounded-[22px]">
+        {/* Contenedor con altura estable para evitar saltos mientras carga la lámina */}
+        <div className="relative flex min-h-[42vh] items-center justify-center bg-neutral-100 p-4 sm:p-6 lg:min-h-[60vh]">
+          {!isLoaded ? (
+            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+              <FlyingBirdLoader />
+            </div>
+          ) : null}
+
+          <div
+            className={[
+              "overflow-hidden rounded-[22px] transition-opacity duration-300",
+              isLoaded ? "opacity-100" : "opacity-0",
+            ].join(" ")}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
+              ref={imgRef}
+              key={current.url}
               src={current.url}
               alt={current.alt || name}
+              onLoad={() => setLoadedUrl(current.url)}
+              onError={() => setLoadedUrl(current.url)}
               className="block max-h-[55vh] w-auto max-w-full object-contain lg:max-h-[80vh]"
             />
           </div>

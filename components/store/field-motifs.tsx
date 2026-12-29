@@ -369,3 +369,67 @@ export function SketchUnderline({ className = "", ...props }: MotifProps) {
     </svg>
   );
 }
+
+/**
+ * Loader animado de ave a línea fina volando sobre la brisa patagónica.
+ */
+export function FlyingBirdLoader({
+  label = "Cargando lámina…",
+  className = "",
+}: {
+  label?: string;
+  className?: string;
+}) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className={`flex flex-col items-center justify-center gap-2 text-primary-700/80 ${className}`}
+    >
+      <svg
+        viewBox="0 0 96 60"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+        className="w-20 animate-bird-bob"
+      >
+        {/* Ala izquierda */}
+        <path
+          className="animate-wing-left"
+          d="M48 30C42 20 32 16 20 18C27 23 36 28 48 30"
+        />
+        {/* Ala derecha */}
+        <path
+          className="animate-wing-right"
+          d="M50 30C56 19 67 15 79 18C71 23 62 28 50 30"
+        />
+        {/* Cuerpo y cabecita minimalista */}
+        <path d="M40 31.5c5 3.5 13 3.5 19-1" />
+        <path d="M58 29.8c2.2-.8 4.4-.6 6 .6" />
+        <circle cx="59.2" cy="28.6" r="0.8" fill="currentColor" stroke="none" />
+        {/* Cola sutil */}
+        <path d="M40 31.5 31 33.5" />
+        <path d="M41.5 32.5 33.5 36" className="opacity-70" />
+        {/* Trazos de viento debajo */}
+        <path
+          d="M22 44c10-1.5 18-1.5 28 0"
+          strokeWidth="1.05"
+          className="animate-wind-1"
+        />
+        <path
+          d="M46 49c8-1.2 15-1.2 22 0"
+          strokeWidth="1.05"
+          className="animate-wind-2"
+        />
+      </svg>
+      {label ? (
+        <span className="font-display text-xs italic tracking-wide text-tertiary-600">
+          {label}
+        </span>
+      ) : null}
+    </div>
+  );
+}
