@@ -34,7 +34,6 @@ const FIELD_PILLARS = [
   { label: "Hongos", Icon: MushroomMotif },
   { label: "Aves", Icon: BirdMotif },
   { label: "Flores", Icon: WildflowerMotif },
-  { label: "Ilustración", Icon: FeatherMotif },
 ] as const;
 
 export default function HomePage() {
