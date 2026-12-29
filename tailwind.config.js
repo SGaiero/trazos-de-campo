@@ -5,11 +5,11 @@
  * JS config (loaded from `app/globals.css` with `@config`) because it gives us
  * one typed, scalable palette that can be changed in a single place.
  *
- * Naming convention (Deep Teal, Sage & Terracotta palette):
- *   primary   -> Midnight / Forest Teal (#0F2C3D / #2D4F56) — headings, brand, primary buttons
- *   secondary -> Warm Sand (#D4C8B5) — soft linen surfaces, borders, frames
- *   tertiary  -> Eucalyptus / Sage (#547A6E / #A6B7A1) — botanical blocks, labels, CTAs
- *   accent    -> Terracotta / Chestnut (#C4936A / #6E4E3D) — badges, active filters, rings
+ * Naming convention (Vintage Botanical 3-color palette):
+ *   primary   -> Deep Espresso (#4F3D27) — headings, brand, primary buttons
+ *   secondary -> Warm Camel    (#AC8C6E) — warm sandy surfaces, borders, frames
+ *   tertiary  -> Warm Camel    (#AC8C6E) — subtle blocks, labels, CTAs
+ *   accent    -> Dusty Mauve   (#9E7C79) — badges, active filters, rings, highlights
  *   semantic  -> background, surface, foreground, muted, border, success,
  *                warning, danger, info
  *
@@ -24,94 +24,94 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Midnight Teal (#0F2C3D) & Forest Teal (#2D4F56)
+        // Deep Espresso (#4F3D27)
         primary: {
-          50: "#F1F5F6",
-          100: "#DCE6E8",
-          200: "#B8CDD1",
-          300: "#8BAAB0",
-          400: "#5A8087",
-          500: "#3D656D",
-          600: "#2D4F56",
-          700: "#224148",
-          800: "#173642",
-          900: "#0F2C3D",
-          950: "#091C27",
+          50: "#F7F4F0",
+          100: "#EBE4DA",
+          200: "#D5C6B3",
+          300: "#BA9F82",
+          400: "#9A7C5B",
+          500: "#7B6144",
+          600: "#654E34",
+          700: "#59442C",
+          800: "#4F3D27",
+          900: "#3B2D1C",
+          950: "#241B11",
         },
-        // Warm Sand (#D4C8B5)
+        // Warm Camel (#AC8C6E)
         secondary: {
-          50: "#FAF8F4",
-          100: "#F2EDE5",
-          200: "#E7DFD3",
-          300: "#DDD4C6",
-          400: "#D4C8B5",
-          500: "#BEAF98",
-          600: "#A3937B",
-          700: "#827460",
-          800: "#635848",
-          900: "#473F33",
+          50: "#FAF7F4",
+          100: "#F3ECE5",
+          200: "#E8DBCE",
+          300: "#DAC7B3",
+          400: "#C5AD94",
+          500: "#AC8C6E",
+          600: "#937457",
+          700: "#785D44",
+          800: "#5C4734",
+          900: "#433426",
         },
-        // Eucalyptus (#547A6E) & Sage Mist (#A6B7A1)
+        // Warm Camel / Tan (#AC8C6E) for botanical blocks & metadata
         tertiary: {
-          50: "#F3F6F3",
-          100: "#E6ECE5",
-          200: "#CFDAD0",
-          300: "#B8C7B6",
-          400: "#A6B7A1",
-          500: "#789786",
-          600: "#547A6E",
-          700: "#426258",
-          800: "#334D45",
-          900: "#253933",
+          50: "#FAF6F2",
+          100: "#F1E8DE",
+          200: "#E3D3C2",
+          300: "#CEB79F",
+          400: "#AC8C6E",
+          500: "#927357",
+          600: "#775C44",
+          700: "#5E4835",
+          800: "#493728",
+          900: "#36281D",
         },
-        // Terracotta (#C4936A) & Chestnut (#6E4E3D)
+        // Dusty Mauve (#9E7C79)
         accent: {
-          50: "#FAF4EE",
-          100: "#F2E4D6",
-          200: "#E6CAAE",
-          300: "#D9B18C",
-          400: "#CEA27B",
-          500: "#C4936A",
-          600: "#A87752",
-          700: "#895E42",
-          800: "#6E4E3D",
-          900: "#533A2D",
+          50: "#F7F3F3",
+          100: "#EDE5E4",
+          200: "#DCCDCC",
+          300: "#C7B0AE",
+          400: "#B29693",
+          500: "#9E7C79",
+          600: "#856461",
+          700: "#6D504E",
+          800: "#553E3D",
+          900: "#402E2D",
         },
-        background: "#F6F2EC",
+        background: "#F8F4F0",
         surface: "#FFFFFF",
-        "surface-muted": "#EDE6DA",
-        foreground: "#0F2C3D",
-        muted: "#547A6E",
-        border: "#D4C8B5",
+        "surface-muted": "#EFE8E0",
+        foreground: "#4F3D27",
+        muted: "#7A634C",
+        border: "#E0D2C3",
         success: {
-          50: "#F1F6F3",
-          100: "#DCE8E2",
-          500: "#547A6E",
-          600: "#426258",
-          700: "#334D45",
+          50: "#F4F5EF",
+          100: "#E6E8DA",
+          500: "#6E734E",
+          600: "#585C3E",
+          700: "#444730",
         },
         warning: {
           50: "#FAF4EC",
-          100: "#F2E3CC",
-          500: "#C4936A",
-          600: "#A3744F",
-          700: "#6E4E3D",
+          100: "#F0E2CD",
+          500: "#AC8C6E",
+          600: "#8E7054",
+          700: "#6F5740",
         },
         danger: {
-          50: "#F9F1EE",
-          100: "#EFDDD6",
-          500: "#9E5340",
-          600: "#804233",
-          700: "#663428",
+          50: "#F8F1F0",
+          100: "#EEDDD9",
+          500: "#9E5C54",
+          600: "#824842",
+          700: "#663833",
         },
         info: {
-          50: "#F0F5F6",
-          100: "#DAE5E8",
-          500: "#2D4F56",
-          600: "#224047",
-          700: "#17323A",
+          50: "#F7F3F3",
+          100: "#EDE4E3",
+          500: "#9E7C79",
+          600: "#826260",
+          700: "#674C4A",
         },
-        ink: "#0A1D28",
+        ink: "#2E2316",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
