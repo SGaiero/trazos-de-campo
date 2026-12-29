@@ -27,7 +27,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 export const metadata: Metadata = {
   title: "Trazos de campo — Martina Haneck",
   description:
-    "Láminas, calendario 2027 y dibujos por encargo hechos a mano en Junín de los Andes.",
+    "Láminas, calendario y dibujos por encargo hechos a mano en Junín de los Andes.",
 };
 
 const FIELD_PILLARS = [
@@ -38,7 +38,7 @@ const FIELD_PILLARS = [
 
 export default function HomePage() {
   const calendarWhatsapp = `https://wa.me/${siteConfig.contact.phone.replace(/[^\d]/g, "")}?text=${encodeURIComponent(
-    "Hola Martina! Quiero reservar el Calendario 2027 — Especies de la Patagonia.",
+    "Hola Martina! Quiero reservar el Calendario — Especies de la Patagonia.",
   )}`;
 
   return (
@@ -81,7 +81,7 @@ export default function HomePage() {
               href="#calendario"
               className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary-900 px-6 text-sm font-medium text-secondary-50 transition-colors hover:bg-primary-700"
             >
-              Ver Calendario 2027
+              Ver Calendario
               <ArrowRight className="size-4" aria-hidden />
             </Link>
             <Link
@@ -92,7 +92,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          {/* Tira sutil de los 4 universos de Martina */}
+          {/* Tira sutil de los universos de Martina */}
           <div className="mx-auto mt-10 flex max-w-lg flex-wrap items-center justify-center gap-x-6 gap-y-3 text-tertiary-600">
             {FIELD_PILLARS.map(({ label, Icon }) => (
               <div
@@ -110,7 +110,7 @@ export default function HomePage() {
         <PatagonianHorizon className="pointer-events-none mx-auto -mt-4 h-16 w-full max-w-7xl text-tertiary-500 sm:h-24" />
       </section>
 
-      {/* Destacado de temporada · Calendario 2027 */}
+      {/* Destacado de temporada · Calendario */}
       <section
         id="calendario"
         className="container-page relative scroll-mt-24 py-14 sm:py-16"
@@ -123,43 +123,28 @@ export default function HomePage() {
           Destacado de temporada
         </p>
         <h2 className="mt-2 font-display text-4xl font-normal text-primary-900 sm:text-5xl">
-          Calendario 2027
+          Calendario
         </h2>
 
-        <div className="relative mt-8 grid items-center gap-8 overflow-hidden rounded-[2rem] border border-tertiary-200/80 bg-tertiary-100/70 p-5 sm:gap-10 sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:p-12">
-          <FeatherMotif className="pointer-events-none absolute right-4 top-4 w-9 rotate-12 text-tertiary-500/35 sm:right-6 sm:top-6 sm:w-12" />
-          <BirdMotif className="pointer-events-none absolute bottom-3 right-4 w-9 text-accent-500/35 sm:bottom-4 sm:right-8 sm:w-11" />
+        <div className="relative mt-8 grid items-center gap-8 overflow-hidden rounded-[2rem] border border-border/80 bg-surface p-6 sm:gap-10 sm:p-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:p-12">
+          <FeatherMotif className="pointer-events-none absolute right-5 top-5 w-9 rotate-12 text-tertiary-500/35 sm:right-6 sm:top-6 sm:w-12" />
+          <BirdMotif className="pointer-events-none absolute bottom-4 right-5 w-9 text-accent-500/35 sm:bottom-5 sm:right-8 sm:w-11" />
 
-          <div className="relative flex flex-col items-center justify-center rounded-2xl bg-secondary-400/30 px-5 pb-6 pt-12 sm:px-8 sm:pb-8 sm:pt-14">
-            <span className="absolute left-4 top-4 rounded-full bg-accent-500 px-3 py-1 text-[11px] font-semibold text-white shadow-xs">
-              Edición 2027
-            </span>
-
-            <div className="w-full max-w-[270px] rounded-2xl border border-secondary-300 bg-surface p-4 text-center shadow-soft sm:p-5">
-              <p className="text-[11px] font-medium tracking-[0.2em] text-accent-600">
-                • 2027 •
-              </p>
-
-              <div className="relative mt-3 aspect-[4/5] w-full overflow-hidden rounded-xl bg-secondary-50">
-                <Image
-                  src={siteConfig.heroImageUrl}
-                  alt="Dibujo a lápiz de un martín pescador sobre una rama"
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 75vw, 270px"
-                  className="object-cover object-center"
-                />
-              </div>
-
-              <div className="mt-4">
-                <p className="font-display text-base leading-snug text-primary-900">
-                  Especies de la Patagonia
-                </p>
-                <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.16em] text-tertiary-500">
-                  Flora · Fauna · Hongos
-                </p>
-              </div>
+          {/* Imagen directa sin múltiples cajas anidadas */}
+          <div className="mx-auto w-full max-w-[300px] lg:max-w-[330px]">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl">
+              <Image
+                src={siteConfig.heroImageUrl}
+                alt="Dibujo a lápiz de un martín pescador sobre una rama"
+                fill
+                priority
+                sizes="(max-width: 640px) 80vw, 330px"
+                className="object-cover object-center"
+              />
             </div>
+            <p className="mt-3 text-center text-[10px] font-medium uppercase tracking-[0.18em] text-tertiary-500">
+              Especies de la Patagonia · Flora · Fauna · Hongos
+            </p>
           </div>
 
           <div className="min-w-0">
@@ -167,7 +152,7 @@ export default function HomePage() {
               Único modelo · 12 meses ilustrados
             </p>
             <h3 className="mt-2 text-pretty font-display text-2xl font-normal leading-tight text-primary-900 sm:text-3xl lg:text-4xl">
-              Calendario 2027 — Especies de la Patagonia
+              Calendario — Especies de la Patagonia
             </h3>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-primary-800/80">
               Un único calendario ilustrado con temáticas de la naturaleza,
@@ -316,13 +301,14 @@ export default function HomePage() {
 
         <div className="mx-auto max-w-3xl rounded-[2rem] border border-border/80 bg-surface/75 p-6 shadow-xs backdrop-blur-xs sm:p-10">
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
-            <div
-              aria-hidden
-              className="flex size-20 shrink-0 items-center justify-center rounded-full border border-tertiary-200 bg-secondary-100/80 text-accent-600 sm:size-24"
-            >
-              <span className="font-display text-2xl italic tracking-tight text-primary-800 sm:text-3xl">
-                MH
-              </span>
+            <div className="relative size-24 shrink-0 overflow-hidden rounded-full border border-tertiary-200 bg-secondary-100/80 sm:size-28">
+              <Image
+                src="/brand/presentacion.jpeg"
+                alt="Martina Haneck"
+                fill
+                sizes="(max-width: 640px) 96px, 112px"
+                className="object-cover object-center"
+              />
             </div>
 
             <div className="min-w-0 flex-1">

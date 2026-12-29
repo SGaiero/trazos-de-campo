@@ -20,13 +20,16 @@ export function SiteHeader() {
 
         <nav className="hidden items-center gap-8 text-xs font-medium text-primary-800 md:flex">
           <Link href="/#calendario" className="transition-colors hover:text-primary-900">
-            Calendario 2027
+            Calendario
           </Link>
           <Link href="/#catalogo" className="transition-colors hover:text-primary-900">
             Láminas
           </Link>
           <Link href="/#encargos" className="transition-colors hover:text-primary-900">
             Por encargo
+          </Link>
+          <Link href="/#sobre-martina" className="transition-colors hover:text-primary-900">
+            Sobre mí
           </Link>
         </nav>
 
